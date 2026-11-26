@@ -16,7 +16,7 @@ public class ValidationResultTests
     [Fact]
     public void Generic_Fail_IsInvalidWithErrors()
     {
-        var errors = new List<int> { 1, 2 };
+        var errors = new[] { 1, 2 };
 
         var result = ValidationResult<int>.Fail(errors);
 
@@ -36,7 +36,7 @@ public class ValidationResultTests
     [Fact]
     public void NonGeneric_Fail_IsInvalidWithErrors()
     {
-        var errors = new List<string> { "first", "second" };
+        var errors = new[] { "first", "second" };
 
         var result = ValidationResult.Fail(errors);
 
@@ -47,7 +47,7 @@ public class ValidationResultTests
     [Fact]
     public void NonGeneric_IsAssignableToGenericStringResult()
     {
-        ValidationResult<string> result = ValidationResult.Fail(new List<string> { "error" });
+        ValidationResult<string> result = ValidationResult.Fail(new[] { "error" });
 
         Assert.False(result.IsValid);
         Assert.Equal(new[] { "error" }, result.Errors);
