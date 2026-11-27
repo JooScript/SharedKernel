@@ -11,8 +11,8 @@ namespace SharedKernel.Da.Repos;
 public class SharedKernelTableCmdRepo<Tb, TDbContext>(
     TDbContext context,
     ILogger<SharedKernelTableCmdRepo<Tb, TDbContext>> logger,
-    ISharedKernelTableQryRepo<Tb, TDbContext> qryRepo)
-    : ISharedKernelTableCmdRepo<Tb, TDbContext>
+    ISharedKernelTableQryRepo<Tb> qryRepo)
+    : ISharedKernelTableCmdRepo<Tb>
     where Tb : SharedKernelBaseTable
     where TDbContext : DbContext
 {
