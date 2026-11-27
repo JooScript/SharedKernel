@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Utils.FileActions;
 
-namespace SharedKernel.Da.Exceptions;
+namespace SharedKernel.Infra.Exceptions;
 
 /// <summary>
 /// Custom exception class for data access layer exceptions with built-in logging.

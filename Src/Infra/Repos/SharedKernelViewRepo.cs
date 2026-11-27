@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
 
-namespace SharedKernel.Da.Repos;
+namespace SharedKernel.Infra.Repos;
 
 public class SharedKernelViewRepo<Vw, TDbContext>(
     TDbContext context,

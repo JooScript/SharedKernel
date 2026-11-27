@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
 
-namespace SharedKernel.Da.Repos;
+namespace SharedKernel.Infra.Repos;
 
 public class SharedKernelUnitOfWork<TDbContext>(TDbContext context)
     : ISharedKernelUnitOfWork

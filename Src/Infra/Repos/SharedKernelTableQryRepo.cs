@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using SharedKernel.Da.Contracts;
-using SharedKernel.Da.Exceptions;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.Infra.Exceptions;
 using System.Linq.Expressions;
 
-namespace SharedKernel.Da.Repos;
+namespace SharedKernel.Infra.Repos;
 
 public class SharedKernelTableQryRepo<Tb, TDbContext>(
     TDbContext context,

@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using SharedKernel.Da.Contracts;
-using SharedKernel.Da.Exceptions;
+using SharedKernel.App.Abstractions.Repos;
 using SharedKernel.Domains.Types;
+using SharedKernel.Infra.Exceptions;
 using System.Linq.Expressions;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Da.Repos;
+namespace SharedKernel.Infra.Repos;
 
 public class SharedKernelTableCmdRepo<Tb, TDbContext>(
     TDbContext context,

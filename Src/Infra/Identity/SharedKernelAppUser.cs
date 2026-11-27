@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Da.Identity;
+namespace SharedKernel.Infra.Identity;
 
 public class SharedKernelAppUser : IdentityUser<Guid>
 

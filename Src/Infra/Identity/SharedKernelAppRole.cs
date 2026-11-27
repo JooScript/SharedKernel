@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace SharedKernel.Da.Identity;
+namespace SharedKernel.Infra.Identity;
 
 public class SharedKernelAppRole : IdentityRole<Guid>
 {
