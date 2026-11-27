@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Constants;
+﻿namespace SharedKernel.App.Constants;
 
 /// <summary>
 /// Defines the available system roles used for authorization and access control.
