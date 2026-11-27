@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Da.Contracts.Models;
+﻿namespace SharedKernel.Domains.Models;
 
 public class PagedResult<T>
 {
