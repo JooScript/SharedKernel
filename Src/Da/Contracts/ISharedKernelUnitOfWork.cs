@@ -1,9 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿namespace SharedKernel.Da.Contracts;
 
-namespace SharedKernel.Da.Contracts;
-
-public interface ISharedKernelUnitOfWork<TDbContext> : IAsyncDisposable
-    where TDbContext : DbContext
+public interface ISharedKernelUnitOfWork : IAsyncDisposable
 {
     Task BeginTransactionAsync();
 
