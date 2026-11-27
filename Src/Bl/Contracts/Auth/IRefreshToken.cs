@@ -1,13 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Contracts.Base;
+﻿using SharedKernel.Bl.Contracts.Base;
 using SharedKernel.Bl.Dtos.User;
 using SharedKernel.Domains.Models.RefreshToken;
 
 namespace SharedKernel.Bl.Contracts.Auth;
 
-public interface IRefreshToken<TDbContext>
-    : IBaseService<TbRefreshToken, RefreshTokenDto>
-    where TDbContext : DbContext
+public interface IRefreshToken : IBaseService<TbRefreshToken, RefreshTokenDto>
 {
     public Task<bool> RefreshAsync(RefreshTokenDto tokenDto, CancellationToken cancellationToken);
 
