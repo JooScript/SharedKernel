@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.Extensions.Options;
 using SharedKernel.Api.Services;
-using SharedKernel.Bl.Models;
+using SharedKernel.App.Models;
 
 namespace SharedKernel.Api.Tests.Services;
 

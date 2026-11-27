@@ -1,9 +1,10 @@
-using SharedKernel.Bl.Events.Args;
-using SharedKernel.Bl.Events.Publishers;
-using SharedKernel.Bl.Test.Infrastructure;
+using SharedKernel.App.Enums.Events;
+using SharedKernel.App.Events.Args;
+using SharedKernel.App.Events.Publishers;
+using SharedKernel.App.Test.Infrastructure;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Events;
+namespace SharedKernel.App.Test.Events;
 
 public class CrudPublisherTests
 {
@@ -22,7 +23,7 @@ public class CrudPublisherTests
         Assert.NotNull(received);
         Assert.Same(entity, received!.Entity);
         Assert.Equal(UserId, received.UserId);
-        Assert.Equal(SharedKernel.Bl.Enums.Events.EntityEnums.enCrudOp.Create, received.Operation);
+        Assert.Equal(EntityEnums.enCrudOp.Create, received.Operation);
     }
 
     [Fact]
@@ -39,7 +40,7 @@ public class CrudPublisherTests
         Assert.NotNull(received);
         Assert.Same(entity, received!.Entity);
         Assert.Same(original, received.OriginalEntity);
-        Assert.Equal(SharedKernel.Bl.Enums.Events.EntityEnums.enCrudOp.Update, received.Operation);
+        Assert.Equal(EntityEnums.enCrudOp.Update, received.Operation);
     }
 
     [Fact]
@@ -60,7 +61,7 @@ public class CrudPublisherTests
         Assert.Same(entity, received!.Entity);
         Assert.Equal(CurrentStateType.Active, received.PreviousState);
         Assert.Equal(CurrentStateType.InActive, received.NewState);
-        Assert.Equal(SharedKernel.Bl.Enums.Events.EntityEnums.enCrudOp.ChangeState, received.Operation);
+        Assert.Equal(EntityEnums.enCrudOp.ChangeState, received.Operation);
     }
 
     [Fact]

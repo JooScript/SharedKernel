@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using SharedKernel.Da.Repos;
-using SharedKernel.Da.Test.Infrastructure;
+using SharedKernel.Infra.Repos;
+using SharedKernel.Infra.Test.Infrastructure;
 using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;

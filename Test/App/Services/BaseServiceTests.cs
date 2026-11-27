@@ -1,15 +1,14 @@
-using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
 using Moq;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Exceptions;
-using SharedKernel.Bl.Test.Infrastructure;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Exceptions;
+using SharedKernel.App.Test.Infrastructure;
 using SharedKernel.Domains.Types;
-using static SharedKernel.Bl.Enums.ServicesEnums;
+using System.Linq.Expressions;
+using static SharedKernel.App.Enums.ServicesEnums;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Services;
+namespace SharedKernel.App.Test.Services;
 
 public class BaseServiceTests
 {

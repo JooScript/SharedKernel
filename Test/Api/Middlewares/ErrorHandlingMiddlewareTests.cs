@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
 using SharedKernel.Api.Middlewares;
-using SharedKernel.Bl.Exceptions;
+using SharedKernel.App.Exceptions;
 
 namespace SharedKernel.Api.Tests.Middlewares;
 

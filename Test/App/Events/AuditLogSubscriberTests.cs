@@ -1,15 +1,14 @@
-using Microsoft.EntityFrameworkCore;
 using Moq;
-using SharedKernel.Bl.Contracts.AuditLog;
-using SharedKernel.Bl.Dtos.AuditLog;
-using SharedKernel.Bl.Events.Args;
-using SharedKernel.Bl.Events.Publishers;
-using SharedKernel.Bl.Events.Subscribers;
-using SharedKernel.Bl.Test.Infrastructure;
+using SharedKernel.App.Abstractions.Services.AuditLog;
+using SharedKernel.App.Dtos.AuditLog;
+using SharedKernel.App.Events.Args;
+using SharedKernel.App.Events.Publishers;
+using SharedKernel.App.Events.Subscribers;
+using SharedKernel.App.Test.Infrastructure;
 using SharedKernel.Domains.Types;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Events;
+namespace SharedKernel.App.Test.Events;
 
 public class AuditLogSubscriberTests
 {

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Moq;
 using SharedKernel.Api.Services;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
 using SharedKernel.Domains.Models.RefreshToken;
 using SharedKernel.Domains.Types;
 

@@ -1,6 +1,6 @@
-using SharedKernel.Bl.Models;
+using SharedKernel.App.Models;
 
-namespace SharedKernel.Bl.Test.Models;
+namespace SharedKernel.App.Test.Models;
 
 public class ModelTests
 {

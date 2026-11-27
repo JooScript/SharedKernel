@@ -1,5 +1,5 @@
 using Moq;
-using SharedKernel.Bl.Dtos.User;
+using SharedKernel.App.Dtos.User;
 using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Api.Tests.Controllers;

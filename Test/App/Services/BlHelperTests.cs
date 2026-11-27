@@ -1,8 +1,8 @@
-using SharedKernel.Bl.Services.Base;
-using SharedKernel.Bl.Test.Infrastructure;
+using SharedKernel.App.Services.Base;
+using SharedKernel.App.Test.Infrastructure;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Services;
+namespace SharedKernel.App.Test.Services;
 
 public class BlHelperTests
 {

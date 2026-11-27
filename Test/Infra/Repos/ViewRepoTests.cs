@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using SharedKernel.Da.Repos;
-using SharedKernel.Da.Test.Infrastructure;
+using SharedKernel.Infra.Repos;
+using SharedKernel.Infra.Test.Infrastructure;
 
-namespace SharedKernel.Da.Test.Repos;
+namespace SharedKernel.Infra.Test.Repos;
 
 public class ViewRepoTests : IAsyncDisposable
 {

@@ -3,8 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using SharedKernel.Api.Controllers.Auth;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Dtos.User;
 using SharedKernel.Domains.Models.RefreshToken;
 using static SharedKernel.Domains.Types.CurrentState;
 

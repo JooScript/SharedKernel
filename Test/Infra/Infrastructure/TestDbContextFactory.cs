@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-namespace SharedKernel.Da.Test.Infrastructure;
+namespace SharedKernel.Infra.Test.Infrastructure;
 
 public static class TestDbContextFactory
 {

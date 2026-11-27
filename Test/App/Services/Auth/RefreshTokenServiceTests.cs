@@ -1,15 +1,14 @@
-using System.Linq.Expressions;
-using Microsoft.EntityFrameworkCore;
 using Moq;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
-using SharedKernel.Bl.Services.Auth;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Dtos.User;
+using SharedKernel.App.Services.Auth;
 using SharedKernel.Domains.Models.RefreshToken;
 using SharedKernel.Domains.Types;
+using System.Linq.Expressions;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Services.Auth;
+namespace SharedKernel.App.Test.Services.Auth;
 
 public class RefreshTokenServiceTests
 {

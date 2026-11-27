@@ -1,6 +1,6 @@
 using Moq;
 using SharedKernel.Api.Middlewares;
-using SharedKernel.Bl.Contracts.Events;
+using SharedKernel.App.Abstractions.Services.Events;
 
 namespace SharedKernel.Api.Tests.Middlewares;
 

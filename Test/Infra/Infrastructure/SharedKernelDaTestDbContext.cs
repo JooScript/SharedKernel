@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace SharedKernel.Da.Test.Infrastructure;
+namespace SharedKernel.Infra.Test.Infrastructure;
 
 public class TestEntity : SharedKernelBaseTable
 {

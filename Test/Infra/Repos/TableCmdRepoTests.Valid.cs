@@ -1,4 +1,4 @@
-using SharedKernel.Da.Test.Infrastructure;
+using SharedKernel.Infra.Test.Infrastructure;
 using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;

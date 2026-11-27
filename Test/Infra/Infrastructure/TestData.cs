@@ -1,6 +1,6 @@
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Da.Test.Infrastructure;
+namespace SharedKernel.Infra.Test.Infrastructure;
 
 public static class TestData
 {

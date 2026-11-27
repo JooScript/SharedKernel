@@ -1,4 +1,4 @@
-using SharedKernel.Da.Test.Infrastructure;
+using SharedKernel.Infra.Test.Infrastructure;
 
 namespace SharedKernel.Da.Test.Repos;
 

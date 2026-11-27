@@ -1,7 +1,7 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Authorization;
 using SharedKernel.Api.Controllers.Auth;
-using SharedKernel.Bl.Constants;
+using SharedKernel.App.Constants;
 
 namespace SharedKernel.Api.Tests.Controllers;
 

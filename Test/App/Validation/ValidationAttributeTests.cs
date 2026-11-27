@@ -1,7 +1,7 @@
+using SharedKernel.App.Dtos.Validation;
 using System.ComponentModel.DataAnnotations;
-using SharedKernel.Bl.Dtos.Validation;
 
-namespace SharedKernel.Bl.Test.Validation;
+namespace SharedKernel.App.Test.Validation;
 
 public class ValidationAttributeTests
 {

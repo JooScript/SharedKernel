@@ -1,13 +1,12 @@
-using Microsoft.EntityFrameworkCore;
 using Moq;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.AuditLog;
-using SharedKernel.Bl.Services.AuditLog;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Dtos.AuditLog;
+using SharedKernel.App.Services.AuditLog;
 using SharedKernel.Domains.Models.Logging;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Test.Services.AuditLog;
+namespace SharedKernel.App.Test.Services.AuditLog;
 
 public class AuditLogServiceTests
 {

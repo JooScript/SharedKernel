@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Models;
-using SharedKernel.Bl.Services.Base;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Models;
+using SharedKernel.App.Services.Base;
 
-namespace SharedKernel.Bl.Test.Infrastructure;
+namespace SharedKernel.App.Test.Infrastructure;
 
 public class TestEntity : SharedKernelBaseTable
 {
@@ -23,9 +25,9 @@ public class TestDto
 public class TestService : SharedKernelBaseService<TestEntity, TestDto>
 {
     public TestService(
-        SharedKernel.Da.Contracts.ISharedKernelTableCmdRepo<TestEntity> cmdRepo,
-        SharedKernel.Da.Contracts.ISharedKernelTableQryRepo<TestEntity> qryRepo,
-        SharedKernel.Bl.Contracts.Auth.IUserQry userQry)
+        ISharedKernelTableCmdRepo<TestEntity> cmdRepo,
+        ISharedKernelTableQryRepo<TestEntity> qryRepo,
+        IUserQry userQry)
         : base(cmdRepo, qryRepo, userQry)
     {
     }
