@@ -1,7 +1,7 @@
 ﻿using LinqKit;
-using SharedKernel.Bl.Models;
+using SharedKernel.App.Models;
 
-namespace SharedKernel.Bl.Contracts;
+namespace SharedKernel.App.Abstractions.Services;
 
 public interface IFilterStrategy<TEntity>
 {

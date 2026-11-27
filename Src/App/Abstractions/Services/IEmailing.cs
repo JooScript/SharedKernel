@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Contracts;
+﻿namespace SharedKernel.App.Abstractions.Services;
 
 public interface IEmailing
 {

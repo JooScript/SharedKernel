@@ -1,6 +1,6 @@
-﻿using SharedKernel.Bl.Dtos.User;
+﻿using SharedKernel.App.Dtos.User;
 
-namespace SharedKernel.Bl.Contracts.Auth;
+namespace SharedKernel.App.Abstractions.Services.Auth;
 
 public interface IUserCmd
 {

@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Contracts.Base;
+﻿namespace SharedKernel.App.Abstractions.Services.Base;
 
 public interface IQryBaseService<Dto> where Dto : class
 {

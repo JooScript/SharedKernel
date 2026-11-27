@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Da.Contracts;
+﻿namespace SharedKernel.App.Abstractions.Repos;
 
 public interface ISharedKernelUnitOfWork : IAsyncDisposable
 {

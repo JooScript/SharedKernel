@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Contracts.Base;
+﻿namespace SharedKernel.App.Abstractions.Services.Base;
 
 /// <summary>
 /// Provides a base contract for service operations with standard CRUD functionality

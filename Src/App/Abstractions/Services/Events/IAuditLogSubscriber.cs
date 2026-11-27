@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Contracts.Events;
+﻿namespace SharedKernel.App.Abstractions.Services.Events;
 
 public interface IAuditLogSubscriber
 {

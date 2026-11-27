@@ -1,9 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Domains.Types;
+﻿using SharedKernel.Domains.Types;
 using System.Linq.Expressions;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Da.Contracts;
+namespace SharedKernel.App.Abstractions.Repos;
 
 public interface ISharedKernelTableCmdRepo<Tb>
     where Tb : SharedKernelBaseTable

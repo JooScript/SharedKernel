@@ -1,8 +1,7 @@
-﻿using SharedKernel.Bl.Enums;
-using SharedKernel.Domains.Types;
-using static SharedKernel.Bl.Enums.ServicesEnums;
+﻿using SharedKernel.Domains.Types;
+using static SharedKernel.App.Enums.ServicesEnums;
 
-namespace SharedKernel.Bl.Contracts.Base;
+namespace SharedKernel.App.Abstractions.Services.Base;
 
 public interface ICmdBaseService<Dto> where Dto : class
 {

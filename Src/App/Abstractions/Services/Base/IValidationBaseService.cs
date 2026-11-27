@@ -1,7 +1,7 @@
-﻿using SharedKernel.Bl.Models;
+﻿using SharedKernel.App.Models;
 using System.Linq.Expressions;
 
-namespace SharedKernel.Bl.Contracts.Base;
+namespace SharedKernel.App.Abstractions.Services.Base;
 
 public interface IValidationBaseService<Tb, Dto> where Tb : SharedKernelBaseTable where Dto : class
 {

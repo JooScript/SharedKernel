@@ -1,8 +1,8 @@
-﻿using SharedKernel.Bl.Contracts.Base;
-using SharedKernel.Bl.Dtos.User;
+﻿using SharedKernel.App.Abstractions.Services.Base;
+using SharedKernel.App.Dtos.User;
 using SharedKernel.Domains.Models.RefreshToken;
 
-namespace SharedKernel.Bl.Contracts.Auth;
+namespace SharedKernel.App.Abstractions.Services.Auth;
 
 public interface IRefreshToken : IBaseService<TbRefreshToken, RefreshTokenDto>
 {

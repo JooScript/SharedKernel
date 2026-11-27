@@ -1,7 +1,7 @@
-﻿using SharedKernel.Da.Contracts.Models;
+﻿using SharedKernel.Domains.Models;
 using System.Linq.Expressions;
 
-namespace SharedKernel.Da.Contracts;
+namespace SharedKernel.App.Abstractions.Repos;
 
 public interface ISharedKernelQueryRepo<T>
     where T : class

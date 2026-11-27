@@ -1,6 +1,6 @@
-﻿using SharedKernel.Bl.Events.Args;
+﻿using SharedKernel.App.Events.Args;
 
-namespace SharedKernel.Bl.Contracts.Events;
+namespace SharedKernel.App.Abstractions.Services.Events;
 
 public interface ICrudPublisher
 

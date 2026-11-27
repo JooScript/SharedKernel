@@ -1,7 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 
-namespace SharedKernel.Da.Contracts;
+namespace SharedKernel.App.Abstractions.Repos;
 
 public interface ISharedKernelTableQryRepo<T> : ISharedKernelQueryRepo<T>
     where T : SharedKernelBaseTable

@@ -1,7 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Domains.Types;
+﻿using SharedKernel.Domains.Types;
 
-namespace SharedKernel.Bl.Contracts.Auth;
+namespace SharedKernel.App.Abstractions.Services.Auth;
 
 public interface IUserSessionService
 {
