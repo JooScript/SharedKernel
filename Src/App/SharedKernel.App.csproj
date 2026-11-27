@@ -14,7 +14,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Da\SharedKernel.Da.csproj" />
+		<ProjectReference Include="..\..\..\ToolKits\CS_Utils\Src\Utils.csproj" />
 		<ProjectReference Include="..\Domains\SharedKernel.Domains.csproj" />
 	</ItemGroup>
 
