@@ -3,8 +3,7 @@ using SharedKernel.Domains.Types;
 
 namespace SharedKernel.Bl.Contracts.Auth;
 
-public interface IUserSessionService<TDbContext>
-    where TDbContext : DbContext
+public interface IUserSessionService
 {
     Task<SaveResultType> AddAsync(
         string UserAgent,
