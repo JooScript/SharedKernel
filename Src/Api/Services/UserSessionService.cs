@@ -6,10 +6,9 @@ using SharedKernel.Domains.Types;
 
 namespace SharedKernel.Api.Services;
 
-public class UserSessionService<TDbContext>(
-    ISharedKernelTableCmdRepo<TbUserSession, TDbContext> userSessionCmdRepo) :
-    IUserSessionService<TDbContext>
-    where TDbContext : DbContext
+public class UserSessionService(
+    ISharedKernelTableCmdRepo<TbUserSession> userSessionCmdRepo) :
+    IUserSessionService
 {
     public Task<SaveResultType> AddAsync(
         string UserAgent,
