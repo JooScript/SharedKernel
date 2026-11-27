@@ -8,6 +8,6 @@ public class SharedKernelViewRepo<Vw, TDbContext>(
     TDbContext context,
     ILogger<SharedKernelViewRepo<Vw, TDbContext>> logger) :
     SharedKernelQueryRepo<Vw, TDbContext>(context, logger),
-    ISharedKernelViewRepo<Vw, TDbContext>
+    ISharedKernelViewRepo<Vw>
     where Vw : class
     where TDbContext : DbContext;
