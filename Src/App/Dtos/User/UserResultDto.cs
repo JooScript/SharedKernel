@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Dtos.User;
+﻿namespace SharedKernel.App.Dtos.User;
 
 public class UserResultDto
 {

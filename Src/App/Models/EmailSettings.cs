@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Models;
+﻿namespace SharedKernel.App.Models;
 
 public sealed class EmailSettings
 {

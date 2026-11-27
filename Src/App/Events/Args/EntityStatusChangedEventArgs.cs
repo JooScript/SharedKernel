@@ -1,7 +1,7 @@
 ﻿using static SharedKernel.Domains.Types.CurrentState;
-using static SharedKernel.Bl.Enums.Events.EntityEnums;
+using static SharedKernel.App.Enums.Events.EntityEnums;
 
-namespace SharedKernel.Bl.Events.Args;
+namespace SharedKernel.App.Events.Args;
 
 public class EntityStatusChangedEventArgs : CrudEventArgs
 {

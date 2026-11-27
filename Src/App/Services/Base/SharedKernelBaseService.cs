@@ -1,15 +1,14 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Contracts.Base;
-using SharedKernel.Bl.Exceptions;
-using SharedKernel.Bl.Models;
-using SharedKernel.Da.Contracts;
+﻿using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Abstractions.Services.Base;
+using SharedKernel.App.Exceptions;
+using SharedKernel.App.Models;
 using SharedKernel.Domains.Types;
 using System.Linq.Expressions;
-using static SharedKernel.Bl.Enums.ServicesEnums;
+using static SharedKernel.App.Enums.ServicesEnums;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Services.Base;
+namespace SharedKernel.App.Services.Base;
 
 public abstract class SharedKernelBaseService<Tb, Dto>
     : IBaseService<Tb, Dto>

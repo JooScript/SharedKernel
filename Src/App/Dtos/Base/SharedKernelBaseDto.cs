@@ -1,6 +1,6 @@
 ﻿using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Dtos.Base;
+namespace SharedKernel.App.Dtos.Base;
 
 public abstract class SharedKernelBaseDto
 {

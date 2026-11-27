@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Options;
-using SharedKernel.Bl.Contracts;
-using SharedKernel.Bl.Models;
+using SharedKernel.App.Abstractions.Services;
+using SharedKernel.App.Models;
 using System.Net;
 using System.Net.Mail;
 
-namespace SharedKernel.Bl.Services.Senders;
+namespace SharedKernel.App.Services.Senders;
 
 public class EmailingService(IOptions<EmailSettings> options) : IEmailing
 {

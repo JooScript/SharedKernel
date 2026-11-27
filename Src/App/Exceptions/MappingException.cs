@@ -1,4 +1,4 @@
-namespace SharedKernel.Bl.Exceptions;
+namespace SharedKernel.App.Exceptions;
 
 public class MappingException : BusinessLogicException
 {

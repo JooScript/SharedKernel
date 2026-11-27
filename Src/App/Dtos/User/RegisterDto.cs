@@ -1,8 +1,8 @@
-﻿using SharedKernel.Bl.Constants;
-using SharedKernel.Bl.Resources;
+﻿using SharedKernel.App.Constants;
+using SharedKernel.App.Resources;
 using System.ComponentModel.DataAnnotations;
 
-namespace SharedKernel.Bl.Dtos.User;
+namespace SharedKernel.App.Dtos.User;
 
 public class RegisterDto
 {

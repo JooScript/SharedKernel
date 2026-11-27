@@ -1,13 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Contracts.AuditLog;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.AuditLog;
-using SharedKernel.Bl.Services.Base;
-using SharedKernel.Da.Contracts;
+﻿using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.AuditLog;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Dtos.AuditLog;
+using SharedKernel.App.Services.Base;
 using SharedKernel.Domains.Models.Logging;
 using Utils.General;
 
-namespace SharedKernel.Bl.Services.AuditLog;
+namespace SharedKernel.App.Services.AuditLog;
 
 public class AuditLogService(
     ISharedKernelTableQryRepo<TbAuditLog> repoQry,

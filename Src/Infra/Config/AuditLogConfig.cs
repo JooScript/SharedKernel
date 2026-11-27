@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SharedKernel.Domains.Models.Logging;
 
-namespace SharedKernel.Da.Config;
+namespace SharedKernel.Infra.Config;
 
 public class AuditLogConfig : IEntityTypeConfiguration<TbAuditLog>
 {

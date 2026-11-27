@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Enums.Events;
+﻿namespace SharedKernel.App.Enums.Events;
 
 public class EntityEnums
 {

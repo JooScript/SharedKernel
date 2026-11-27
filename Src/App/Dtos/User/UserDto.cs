@@ -1,8 +1,8 @@
-﻿using SharedKernel.Bl.Resources;
+﻿using SharedKernel.App.Resources;
 using System.ComponentModel.DataAnnotations;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Dtos.User;
+namespace SharedKernel.App.Dtos.User;
 
 public class UserDto
 {

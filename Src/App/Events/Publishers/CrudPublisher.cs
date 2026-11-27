@@ -1,7 +1,7 @@
-﻿using SharedKernel.Bl.Contracts.Events;
-using SharedKernel.Bl.Events.Args;
+﻿using SharedKernel.App.Abstractions.Services.Events;
+using SharedKernel.App.Events.Args;
 
-namespace SharedKernel.Bl.Events.Publishers;
+namespace SharedKernel.App.Events.Publishers;
 
 public class CrudPublisher : ICrudPublisher
 {

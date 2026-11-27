@@ -1,6 +1,6 @@
-using SharedKernel.Bl.Dtos.Base;
+using SharedKernel.App.Dtos.Base;
 
-namespace SharedKernel.Bl.Dtos.AuditLog;
+namespace SharedKernel.App.Dtos.AuditLog;
 
 /// <summary>
 /// Represents an audit log entry used for tracking system activities.

@@ -1,10 +1,10 @@
-﻿using SharedKernel.Bl.Contracts.AuditLog;
-using SharedKernel.Bl.Contracts.Events;
-using SharedKernel.Bl.Dtos.AuditLog;
-using SharedKernel.Bl.Events.Args;
+﻿using SharedKernel.App.Abstractions.Services.AuditLog;
+using SharedKernel.App.Abstractions.Services.Events;
+using SharedKernel.App.Dtos.AuditLog;
+using SharedKernel.App.Events.Args;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Events.Subscribers;
+namespace SharedKernel.App.Events.Subscribers;
 
 public class AuditLogSubscriber(IAuditLog auditLog)
     : IAuditLogSubscriber

@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SharedKernel.Da.Identity;
 using SharedKernel.Domains.Models.RefreshToken;
+using SharedKernel.Infra.Identity;
 
-namespace SharedKernel.Da.Config;
+namespace SharedKernel.Infra.Config;
 
 public class UserSessionConfig<TUser>
     : IEntityTypeConfiguration<TbUserSession>

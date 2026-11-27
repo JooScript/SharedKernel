@@ -1,14 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
-using SharedKernel.Bl.Services.Base;
-using SharedKernel.Da.Contracts;
+﻿using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Dtos.User;
+using SharedKernel.App.Services.Base;
 using SharedKernel.Domains.Models.RefreshToken;
 using System.Security.Cryptography;
 using Utils.General;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Services.Auth;
+namespace SharedKernel.App.Services.Auth;
 
 public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, RefreshTokenDto>, IRefreshToken
 {

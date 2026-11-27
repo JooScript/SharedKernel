@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace SharedKernel.Bl.Dtos.Validation;
+namespace SharedKernel.App.Dtos.Validation;
 
 public class FutureDateAttribute : ValidationAttribute
 {

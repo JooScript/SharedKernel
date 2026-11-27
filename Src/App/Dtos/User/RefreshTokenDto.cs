@@ -1,8 +1,8 @@
-﻿using SharedKernel.Bl.Dtos.Base;
-using SharedKernel.Bl.Dtos.Validation;
+﻿using SharedKernel.App.Dtos.Base;
+using SharedKernel.App.Dtos.Validation;
 using System.ComponentModel.DataAnnotations;
 
-namespace SharedKernel.Bl.Dtos.User;
+namespace SharedKernel.App.Dtos.User;
 
 /// <summary>
 /// Data Transfer Object for handling refresh token operations.

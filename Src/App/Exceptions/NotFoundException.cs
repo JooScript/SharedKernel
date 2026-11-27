@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
-using System;
 
-namespace SharedKernel.Bl.Exceptions;
+namespace SharedKernel.App.Exceptions;
 
 /// <summary>
 /// Exception that is thrown when an entity cannot be found in the data source.

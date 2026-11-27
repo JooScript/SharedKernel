@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace SharedKernel.Bl.Models;
+namespace SharedKernel.App.Models;
 
 public class PagedQuery
 {

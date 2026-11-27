@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SharedKernel.Da.Config;
-using SharedKernel.Da.Identity;
+using SharedKernel.Infra.Config;
+using SharedKernel.Infra.Identity;
 using System.Reflection;
 
-namespace SharedKernel.Da.Context;
+namespace SharedKernel.Infra.Context;
 
 public partial class SharedKernelDbContext<TUser, TRole>
     : IdentityDbContext<

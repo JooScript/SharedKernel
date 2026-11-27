@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Utils.FileActions;
 
-namespace SharedKernel.Bl.Exceptions;
+namespace SharedKernel.App.Exceptions;
 
 public class BusinessLogicException : Exception
 {

@@ -1,7 +1,7 @@
-﻿using SharedKernel.Bl.Resources;
+﻿using SharedKernel.App.Resources;
 using System.ComponentModel.DataAnnotations;
 
-namespace SharedKernel.Bl.Dtos.User;
+namespace SharedKernel.App.Dtos.User;
 
 public class ResetPasswordDto
 {

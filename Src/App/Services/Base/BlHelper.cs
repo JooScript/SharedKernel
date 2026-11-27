@@ -1,7 +1,7 @@
 using System.Collections;
 using static SharedKernel.Domains.Types.CurrentState;
 
-namespace SharedKernel.Bl.Services.Base;
+namespace SharedKernel.App.Services.Base;
 
 public class BlHelper
 {

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SharedKernel.Bl.Resources {
+namespace SharedKernel.App.Resources {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace SharedKernel.Bl.Resources {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SharedKernel.Bl.Resources.ResMessages", typeof(ResMessages).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SharedKernel.App.Resources.ResMessages", typeof(ResMessages).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;

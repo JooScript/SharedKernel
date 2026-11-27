@@ -1,4 +1,4 @@
-﻿namespace SharedKernel.Bl.Enums;
+﻿namespace SharedKernel.App.Enums;
 
 public class ServicesEnums
 {

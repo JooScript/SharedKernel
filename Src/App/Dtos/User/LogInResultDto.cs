@@ -1,7 +1,6 @@
-﻿
-using System.Security.Claims;
+﻿using System.Security.Claims;
 
-namespace SharedKernel.Bl.Dtos.User;
+namespace SharedKernel.App.Dtos.User;
 
 public class LogInResultDto
 {

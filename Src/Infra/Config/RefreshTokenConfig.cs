@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.Identity.Client;
 using SharedKernel.Domains.Models.RefreshToken;
 
-namespace SharedKernel.Da.Config;
+namespace SharedKernel.Infra.Config;
 
 public class RefreshTokenConfig : IEntityTypeConfiguration<TbRefreshToken>
 {
