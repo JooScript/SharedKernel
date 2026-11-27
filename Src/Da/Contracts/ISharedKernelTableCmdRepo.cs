@@ -5,9 +5,8 @@ using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Contracts;
 
-public interface ISharedKernelTableCmdRepo<Tb, TDbContext>
+public interface ISharedKernelTableCmdRepo<Tb>
     where Tb : SharedKernelBaseTable
-    where TDbContext : DbContext
 {
     Task<SaveResultType> AddAsync(Tb entity, CancellationToken cancellationToken);
     Task<bool> AddAsync(IEnumerable<Tb> entities, CancellationToken cancellationToken);
