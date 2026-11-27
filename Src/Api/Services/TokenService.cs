@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Models;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Models;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;

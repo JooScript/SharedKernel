@@ -1,14 +1,14 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
-using SharedKernel.Bl.Constants;
-using SharedKernel.Bl.Contracts;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
-using SharedKernel.Da.Identity;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using SharedKernel.App.Dtos.User;
+using SharedKernel.App.Constants;
+using SharedKernel.Infra.Identity;
+using SharedKernel.App.Abstractions.Services;
+using SharedKernel.App.Abstractions.Services.Auth;
 
 namespace SharedKernel.Api.Services;
 

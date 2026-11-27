@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
-using SharedKernel.Bl.Constants;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
-using SharedKernel.Bl.Exceptions;
-using SharedKernel.Da.Identity;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Constants;
+using SharedKernel.App.Dtos.User;
+using SharedKernel.App.Exceptions;
+using SharedKernel.Infra.Identity;
 using System.Security.Claims;
 
 namespace SharedKernel.Api.Services;

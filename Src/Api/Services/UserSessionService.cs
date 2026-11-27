@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Da.Contracts;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.Domains.Models.RefreshToken;
 using SharedKernel.Domains.Types;
 

@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using SharedKernel.Api.Models;
-using SharedKernel.Bl.Constants;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Dtos.User;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Constants;
+using SharedKernel.App.Dtos.User;
 using System.Security.Claims;
 using static SharedKernel.Domains.Types.CurrentState;
 

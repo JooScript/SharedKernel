@@ -1,13 +1,13 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using SharedKernel.Api.Middlewares;
 using SharedKernel.Api.Services;
-using SharedKernel.Bl.Contracts;
-using SharedKernel.Bl.Contracts.AuditLog;
-using SharedKernel.Bl.Contracts.Auth;
-using SharedKernel.Bl.Contracts.Events;
-using SharedKernel.Bl.Events.Publishers;
-using SharedKernel.Bl.Services.AuditLog;
-using SharedKernel.Bl.Services.Senders;
+using SharedKernel.App.Abstractions.Services;
+using SharedKernel.App.Abstractions.Services.AuditLog;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Abstractions.Services.Events;
+using SharedKernel.App.Events.Publishers;
+using SharedKernel.App.Services.AuditLog;
+using SharedKernel.App.Services.Senders;
 
 namespace SharedKernel.Api.Extentions;
 

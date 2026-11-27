@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
-using SharedKernel.Bl.Contracts.Events;
+using SharedKernel.App.Abstractions.Services.Events;
 
 namespace SharedKernel.Api.Middlewares;
 
