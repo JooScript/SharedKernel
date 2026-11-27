@@ -9,13 +9,12 @@ using Utils.General;
 
 namespace SharedKernel.Bl.Services.AuditLog;
 
-public class AuditLogService<TDbContext>(
-    ISharedKernelTableQryRepo<TbAuditLog, TDbContext> repoQry,
-    ISharedKernelTableCmdRepo<TbAuditLog, TDbContext> repoCmd,
+public class AuditLogService(
+    ISharedKernelTableQryRepo<TbAuditLog> repoQry,
+    ISharedKernelTableCmdRepo<TbAuditLog> repoCmd,
     IUserQry userQry)
-    : SharedKernelBaseService<TbAuditLog, AuditLogDto, TDbContext>(repoCmd, repoQry, userQry),
-    IAuditLog<TDbContext>
-    where TDbContext : DbContext
+    : SharedKernelBaseService<TbAuditLog, AuditLogDto>(repoCmd, repoQry, userQry),
+    IAuditLog
 {
     public override AuditLogDto ToDto(TbAuditLog entity)
     {
