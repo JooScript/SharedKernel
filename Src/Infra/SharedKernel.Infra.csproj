@@ -30,7 +30,12 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\..\ToolKits\CS_Utils\Src\Utils.csproj" />
+		<ProjectReference Include="..\App\SharedKernel.App.csproj" />
 		<ProjectReference Include="..\Domains\SharedKernel.Domains.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Contracts\" />
 	</ItemGroup>
 
 </Project>
