@@ -5,9 +5,8 @@ using SharedKernel.Domains.Models.Logging;
 
 namespace SharedKernel.Bl.Contracts.AuditLog;
 
-public interface IAuditLog<TDbContext>
+public interface IAuditLog
     : IBaseService<TbAuditLog, AuditLogDto>
-    where TDbContext : DbContext
 {
 
 }
