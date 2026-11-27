@@ -37,8 +37,8 @@ public abstract class BaseUserCmdService<TDbContext, AppUser>(
     IEmailing emailSender,
     IUserQry userQryService,
     UserManager<AppUser> userManager,
-    IUserSessionService<TDbContext> userSessionService,
-    IRefreshToken<TDbContext> refreshTokenService,
+    IUserSessionService userSessionService,
+    IRefreshToken refreshTokenService,
     SignInManager<AppUser> signInManager,
     ILogger<BaseUserCmdService<TDbContext, AppUser>> logger) :
     IUserCmd
