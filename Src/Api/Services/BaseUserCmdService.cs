@@ -33,16 +33,15 @@ namespace SharedKernel.Api.Services;
 /// <param name="logger">
 /// Logger for writing application log messages.
 /// </param>
-public abstract class BaseUserCmdService<TDbContext, AppUser>(
+public abstract class BaseUserCmdService<AppUser>(
     IEmailing emailSender,
     IUserQry userQryService,
     UserManager<AppUser> userManager,
     IUserSessionService userSessionService,
     IRefreshToken refreshTokenService,
     SignInManager<AppUser> signInManager,
-    ILogger<BaseUserCmdService<TDbContext, AppUser>> logger) :
+    ILogger<BaseUserCmdService<AppUser>> logger) :
     IUserCmd
-    where TDbContext : DbContext
     where AppUser : SharedKernelAppUser, new()
 {
     /// <summary>
