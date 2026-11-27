@@ -11,23 +11,22 @@ using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Bl.Services.Base;
 
-public abstract class SharedKernelBaseService<Tb, Dto, TDbContext>
+public abstract class SharedKernelBaseService<Tb, Dto>
     : IBaseService<Tb, Dto>
     where Tb : SharedKernelBaseTable
     where Dto : class
-    where TDbContext : DbContext
 {
     #region Private fields
 
-    readonly ISharedKernelTableQryRepo<Tb, TDbContext> qryRepo;
-    readonly ISharedKernelTableCmdRepo<Tb, TDbContext> cmdRepo;
+    readonly ISharedKernelTableQryRepo<Tb> qryRepo;
+    readonly ISharedKernelTableCmdRepo<Tb> cmdRepo;
     readonly IUserQry userQry;
 
     #endregion
 
     public SharedKernelBaseService(
-        ISharedKernelTableCmdRepo<Tb, TDbContext> cmdRepo,
-        ISharedKernelTableQryRepo<Tb, TDbContext> qryRepo,
+        ISharedKernelTableCmdRepo<Tb> cmdRepo,
+        ISharedKernelTableQryRepo<Tb> qryRepo,
         IUserQry userQry)
     {
         this.qryRepo = qryRepo;
