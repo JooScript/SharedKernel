@@ -7,10 +7,7 @@ using SharedKernel.Bl.Contracts.Auth;
 using SharedKernel.Bl.Contracts.Events;
 using SharedKernel.Bl.Events.Publishers;
 using SharedKernel.Bl.Services.AuditLog;
-using SharedKernel.Bl.Services.Auth;
 using SharedKernel.Bl.Services.Senders;
-using SharedKernel.Da.Contracts;
-using SharedKernel.Da.Repos;
 
 namespace SharedKernel.Api.Extentions;
 
@@ -28,18 +25,10 @@ public static class ServiceCollectionExtensions
 
         #region DI
 
-        services.AddScoped(typeof(ISharedKernelQueryRepo<,>), typeof(SharedKernelQueryRepo<,>));
-        services.AddScoped(typeof(ISharedKernelViewRepo<,>), typeof(SharedKernelViewRepo<,>));
-        services.AddScoped(typeof(ISharedKernelTableQryRepo<,>), typeof(SharedKernelTableQryRepo<,>));
-        services.AddScoped(typeof(ISharedKernelTableCmdRepo<,>), typeof(SharedKernelTableCmdRepo<,>));
-        services.AddScoped(typeof(ISharedKernelUnitOfWork<>), typeof(SharedKernelUnitOfWork<>));
-
-        services.AddScoped(typeof(IUserSessionService<>), typeof(UserSessionService<>));
-        services.AddScoped(typeof(IRefreshToken<>), typeof(RefreshTokenService<>));
         services.AddScoped<IToken, TokenService>();
         services.AddScoped<IEmailing, EmailingService>();
         services.AddScoped<ICrudPublisher, CrudPublisher>();
-        services.AddScoped(typeof(IAuditLog<>), typeof(AuditLogService<>));
+        services.AddScoped(typeof(IAuditLog), typeof(AuditLogService));
 
         #endregion
 
