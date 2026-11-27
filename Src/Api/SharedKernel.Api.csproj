@@ -11,7 +11,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Bl\SharedKernel.Bl.csproj" />
+		<ProjectReference Include="..\App\SharedKernel.App.csproj" />
+		<ProjectReference Include="..\Infra\SharedKernel.Infra.csproj" />
 	</ItemGroup>
 
 </Project>
