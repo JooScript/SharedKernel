@@ -10,17 +10,14 @@ using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Bl.Services.Auth;
 
-public class RefreshTokenService<TDbContext>
-    : SharedKernelBaseService<TbRefreshToken, RefreshTokenDto, TDbContext>,
-    IRefreshToken<TDbContext>
-    where TDbContext : DbContext
+public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, RefreshTokenDto>, IRefreshToken
 {
-    ISharedKernelTableCmdRepo<TbRefreshToken, TDbContext> cmdRepo;
-    ISharedKernelTableQryRepo<TbRefreshToken, TDbContext> qryRepo;
+    ISharedKernelTableCmdRepo<TbRefreshToken> cmdRepo;
+    ISharedKernelTableQryRepo<TbRefreshToken> qryRepo;
 
     public RefreshTokenService(
-    ISharedKernelTableQryRepo<TbRefreshToken, TDbContext> qryRepo,
-    ISharedKernelTableCmdRepo<TbRefreshToken, TDbContext> cmdRepo,
+    ISharedKernelTableQryRepo<TbRefreshToken> qryRepo,
+    ISharedKernelTableCmdRepo<TbRefreshToken> cmdRepo,
     IUserQry userQry)
     : base(cmdRepo, qryRepo, userQry)
     {
