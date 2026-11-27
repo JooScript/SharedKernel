@@ -7,6 +7,7 @@ using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.App.Abstractions.Services.Events;
 using SharedKernel.App.Events.Publishers;
 using SharedKernel.App.Services.AuditLog;
+using SharedKernel.App.Services.Auth;
 using SharedKernel.App.Services.Senders;
 
 namespace SharedKernel.Api.Extentions;
@@ -30,6 +31,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICrudPublisher, CrudPublisher>();
         services.AddScoped<IAuditLog, AuditLogService>();
         services.AddScoped<IUserSessionService, UserSessionService>();
+        services.AddScoped<IRefreshToken, RefreshTokenService>();
 
         #endregion
 
