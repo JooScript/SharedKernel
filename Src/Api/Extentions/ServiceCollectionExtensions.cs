@@ -28,7 +28,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IToken, TokenService>();
         services.AddScoped<IEmailing, EmailingService>();
         services.AddScoped<ICrudPublisher, CrudPublisher>();
-        services.AddScoped(typeof(IAuditLog), typeof(AuditLogService));
+        services.AddScoped<IAuditLog, AuditLogService>();
+        services.AddScoped<IUserSessionService, UserSessionService>();
 
         #endregion
 
