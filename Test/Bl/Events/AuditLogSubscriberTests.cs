@@ -15,15 +15,15 @@ public class AuditLogSubscriberTests
 {
     private static readonly Guid UserId = Guid.NewGuid();
 
-    private readonly Mock<IAuditLog<DbContext>> _auditLog = new();
+    private readonly Mock<IAuditLog> _auditLog = new();
 
-    private AuditLogSubscriber<DbContext> CreateSut()
+    private AuditLogSubscriber CreateSut()
     {
         _auditLog
             .Setup(a => a.AddAsync(It.IsAny<AuditLogDto>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(SaveResultType.Ok(Guid.NewGuid()));
 
-        return new AuditLogSubscriber<DbContext>(_auditLog.Object);
+        return new AuditLogSubscriber(_auditLog.Object);
     }
 
     [Fact]

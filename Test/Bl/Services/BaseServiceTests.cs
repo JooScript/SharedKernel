@@ -16,8 +16,8 @@ public class BaseServiceTests
     private static readonly Guid UserId = Guid.Parse("11111111-1111-1111-1111-111111111111");
     private static readonly Guid EntityId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
-    private readonly Mock<ISharedKernelTableCmdRepo<TestEntity, DbContext>> _cmdRepo = new();
-    private readonly Mock<ISharedKernelTableQryRepo<TestEntity, DbContext>> _qryRepo = new();
+    private readonly Mock<ISharedKernelTableCmdRepo<TestEntity>> _cmdRepo = new();
+    private readonly Mock<ISharedKernelTableQryRepo<TestEntity>> _qryRepo = new();
     private readonly Mock<IUserQry> _userQry = new();
 
     private TestService CreateSut()

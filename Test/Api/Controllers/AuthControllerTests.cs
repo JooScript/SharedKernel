@@ -18,8 +18,8 @@ public partial class AuthControllerTests
     private readonly Mock<IToken> _token = new();
     private readonly Mock<IUserQry> _userQry = new();
     private readonly Mock<IUserCmd> _userCmd = new();
-    private readonly Mock<IRefreshToken<TestDbContext>> _refreshToken = new();
-    private readonly AuthController<TestDbContext> _sut;
+    private readonly Mock<IRefreshToken> _refreshToken = new();
+    private readonly SharedKernelAuthController _sut;
 
     public AuthControllerTests()
     {
@@ -27,12 +27,12 @@ public partial class AuthControllerTests
             .Setup(token => token.GenerateAccessToken(It.IsAny<IEnumerable<Claim>>()))
             .Returns("access-token");
 
-        _sut = new AuthController<TestDbContext>(
+        _sut = new SharedKernelAuthController(
             _token.Object,
             _userQry.Object,
             _userCmd.Object,
             _refreshToken.Object,
-            NullLogger<AuthController<TestDbContext>>.Instance)
+            NullLogger<SharedKernelAuthController>.Instance)
         {
             ControllerContext = new ControllerContext
             {
@@ -93,15 +93,15 @@ public partial class AuthControllerTests
         DateTime? expires = null,
         string token = "refresh-token",
         CurrentStateType state = CurrentStateType.Active) => new()
-    {
-        Id = Guid.NewGuid(),
-        CurrentState = state,
-        Token = token,
-        CSRFToken = csrf ?? Guid.NewGuid(),
-        UserId = UserId,
-        SessionId = SessionId,
-        Expires = expires ?? DateTime.UtcNow.AddDays(1)
-    };
+        {
+            Id = Guid.NewGuid(),
+            CurrentState = state,
+            Token = token,
+            CSRFToken = csrf ?? Guid.NewGuid(),
+            UserId = UserId,
+            SessionId = SessionId,
+            Expires = expires ?? DateTime.UtcNow.AddDays(1)
+        };
 
     private void SetRefreshCookie(string token, Guid? csrf = null)
     {

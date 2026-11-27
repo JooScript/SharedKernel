@@ -53,9 +53,9 @@ public class ServiceCollectionExtensionsTests
     {
         var services = AddServices();
 
-        AssertOpenGeneric(services, typeof(ISharedKernelTableQryRepo<,>), ServiceLifetime.Scoped);
-        AssertOpenGeneric(services, typeof(ISharedKernelTableCmdRepo<,>), ServiceLifetime.Scoped);
-        AssertOpenGeneric(services, typeof(ISharedKernelUnitOfWork<>), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(ISharedKernelTableQryRepo<>), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(ISharedKernelTableCmdRepo<>), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(ISharedKernelUnitOfWork), ServiceLifetime.Scoped);
     }
 
     [Fact]
@@ -63,9 +63,9 @@ public class ServiceCollectionExtensionsTests
     {
         var services = AddServices();
 
-        AssertOpenGeneric(services, typeof(IUserSessionService<>), ServiceLifetime.Scoped);
-        AssertOpenGeneric(services, typeof(IRefreshToken<>), ServiceLifetime.Scoped);
-        AssertOpenGeneric(services, typeof(IAuditLog<>), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(IUserSessionService), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(IRefreshToken), ServiceLifetime.Scoped);
+        AssertOpenGeneric(services, typeof(IAuditLog), ServiceLifetime.Scoped);
 
         AssertDescriptor<IToken, TokenService>(services, ServiceLifetime.Scoped);
         AssertDescriptor<IEmailing, EmailingService>(services, ServiceLifetime.Scoped);

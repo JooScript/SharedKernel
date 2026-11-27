@@ -10,7 +10,7 @@ public class AuthControllerAttributesTests
     [Fact]
     public void Controller_RequiresAdminRoleAndHasExpectedRoute()
     {
-        var type = typeof(AuthController<AttributesTestDbContext>);
+        var type = typeof(SharedKernelAuthController);
 
         var authorize = type.GetCustomAttribute<AuthorizeAttribute>();
         var apiController = type.GetCustomAttribute<ApiControllerAttribute>();
@@ -24,17 +24,17 @@ public class AuthControllerAttributesTests
     }
 
     [Theory]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.CreateUser))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.LogIn))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.ConfirmEmail))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.ForgotPassword))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.ResetPassword))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.RefreshAccessToken))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.RefreshRefreshToken))]
-    [InlineData(nameof(AuthController<AttributesTestDbContext>.Register))]
+    [InlineData(nameof(SharedKernelAuthController.CreateUser))]
+    [InlineData(nameof(SharedKernelAuthController.LogIn))]
+    [InlineData(nameof(SharedKernelAuthController.ConfirmEmail))]
+    [InlineData(nameof(SharedKernelAuthController.ForgotPassword))]
+    [InlineData(nameof(SharedKernelAuthController.ResetPassword))]
+    [InlineData(nameof(SharedKernelAuthController.RefreshAccessToken))]
+    [InlineData(nameof(SharedKernelAuthController.RefreshRefreshToken))]
+    [InlineData(nameof(SharedKernelAuthController.Register))]
     public void AnonymousEndpoint_AllowsAnonymousAccess(string methodName)
     {
-        var method = typeof(AuthController<AttributesTestDbContext>)
+        var method = typeof(SharedKernelAuthController)
             .GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public);
 
         Assert.NotNull(method);
@@ -44,11 +44,11 @@ public class AuthControllerAttributesTests
     [Fact]
     public void AdminEndpoints_DoNotAllowAnonymousAccess()
     {
-        var type = typeof(AuthController<AttributesTestDbContext>);
+        var type = typeof(SharedKernelAuthController);
 
-        Assert.Null(type.GetMethod(nameof(AuthController<AttributesTestDbContext>.CreateAdmin))!
+        Assert.Null(type.GetMethod(nameof(SharedKernelAuthController.CreateAdmin))!
             .GetCustomAttribute<AllowAnonymousAttribute>());
-        Assert.Null(type.GetMethod(nameof(AuthController<AttributesTestDbContext>.LogOut))!
+        Assert.Null(type.GetMethod(nameof(SharedKernelAuthController.LogOut))!
             .GetCustomAttribute<AllowAnonymousAttribute>());
     }
 

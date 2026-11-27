@@ -11,11 +11,11 @@ namespace SharedKernel.Bl.Test.Services.AuditLog;
 
 public class AuditLogServiceTests
 {
-    private readonly Mock<ISharedKernelTableQryRepo<TbAuditLog, DbContext>> _qryRepo = new();
-    private readonly Mock<ISharedKernelTableCmdRepo<TbAuditLog, DbContext>> _cmdRepo = new();
+    private readonly Mock<ISharedKernelTableQryRepo<TbAuditLog>> _qryRepo = new();
+    private readonly Mock<ISharedKernelTableCmdRepo<TbAuditLog>> _cmdRepo = new();
     private readonly Mock<IUserQry> _userQry = new();
 
-    private AuditLogService<DbContext> CreateSut()
+    private AuditLogService CreateSut()
         => new(_qryRepo.Object, _cmdRepo.Object, _userQry.Object);
 
     [Fact]

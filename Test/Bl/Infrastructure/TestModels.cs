@@ -20,11 +20,11 @@ public class TestDto
     public int Value { get; set; }
 }
 
-public class TestService : SharedKernelBaseService<TestEntity, TestDto, DbContext>
+public class TestService : SharedKernelBaseService<TestEntity, TestDto>
 {
     public TestService(
-        SharedKernel.Da.Contracts.ISharedKernelTableCmdRepo<TestEntity, DbContext> cmdRepo,
-        SharedKernel.Da.Contracts.ISharedKernelTableQryRepo<TestEntity, DbContext> qryRepo,
+        SharedKernel.Da.Contracts.ISharedKernelTableCmdRepo<TestEntity> cmdRepo,
+        SharedKernel.Da.Contracts.ISharedKernelTableQryRepo<TestEntity> qryRepo,
         SharedKernel.Bl.Contracts.Auth.IUserQry userQry)
         : base(cmdRepo, qryRepo, userQry)
     {

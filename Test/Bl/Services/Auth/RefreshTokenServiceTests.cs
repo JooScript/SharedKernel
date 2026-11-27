@@ -17,11 +17,11 @@ public class RefreshTokenServiceTests
     private static readonly Guid SessionId = Guid.Parse("22222222-2222-2222-2222-222222222222");
     private static readonly Guid TokenId = Guid.Parse("33333333-3333-3333-3333-333333333333");
 
-    private readonly Mock<ISharedKernelTableQryRepo<TbRefreshToken, DbContext>> _qryRepo = new();
-    private readonly Mock<ISharedKernelTableCmdRepo<TbRefreshToken, DbContext>> _cmdRepo = new();
+    private readonly Mock<ISharedKernelTableQryRepo<TbRefreshToken>> _qryRepo = new();
+    private readonly Mock<ISharedKernelTableCmdRepo<TbRefreshToken>> _cmdRepo = new();
     private readonly Mock<IUserQry> _userQry = new();
 
-    private RefreshTokenService<DbContext> CreateSut()
+    private RefreshTokenService CreateSut()
         => new(_qryRepo.Object, _cmdRepo.Object, _userQry.Object);
 
     private static RefreshTokenDto CreateDto() => new()

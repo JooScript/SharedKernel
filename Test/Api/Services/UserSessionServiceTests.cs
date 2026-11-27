@@ -9,12 +9,12 @@ namespace SharedKernel.Api.Tests.Services;
 
 public class UserSessionServiceTests
 {
-    private readonly Mock<ISharedKernelTableCmdRepo<TbUserSession, TestDbContext>> _repo = new();
-    private readonly UserSessionService<TestDbContext> _sut;
+    private readonly Mock<ISharedKernelTableCmdRepo<TbUserSession>> _repo = new();
+    private readonly UserSessionService _sut;
 
     public UserSessionServiceTests()
     {
-        _sut = new UserSessionService<TestDbContext>(_repo.Object);
+        _sut = new UserSessionService(_repo.Object);
     }
 
     [Fact]
