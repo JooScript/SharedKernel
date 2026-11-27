@@ -5,7 +5,7 @@ using SharedKernel.Da.Contracts;
 namespace SharedKernel.Da.Repos;
 
 public class SharedKernelUnitOfWork<TDbContext>(TDbContext context)
-    : ISharedKernelUnitOfWork<TDbContext>
+    : ISharedKernelUnitOfWork
     where TDbContext : DbContext
 {
     private IDbContextTransaction? _tx;
