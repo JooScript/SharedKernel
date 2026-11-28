@@ -71,9 +71,6 @@ public partial class SharedKernelDbContext<TUser, TRole>
                     .HasForeignKey(nameof(SharedKernelBaseTable.UpdatedBy))
                     .IsRequired(false)
                     .OnDelete(DeleteBehavior.Restrict);
-
-                entity.Property(nameof(SharedKernelBaseTable.CurrentState))
-                    .IsRequired(true);
             }
         }
 

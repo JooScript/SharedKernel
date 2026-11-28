@@ -5,7 +5,6 @@ using SharedKernel.App.Services.Base;
 using SharedKernel.Domains.Models.RefreshToken;
 using System.Security.Cryptography;
 using Utils.General;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Services.Auth;
 
@@ -50,7 +49,7 @@ public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, Refre
         try
         {
             var ids = await qryRepo.FindAsync(
-                a => a.SessionId == tokenDto.SessionId && a.CurrentState == CurrentStateType.Active,
+                a => a.SessionId == tokenDto.SessionId && a.isActive,
                 a => a.Id,
                 a => a.CreatedAt,
                 true,
@@ -58,7 +57,7 @@ public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, Refre
 
             if (!ids.Any() || ids.All(id => id == Guid.Empty) || ids.Count() == 0) return true;
 
-            return await cmdRepo.DeactivateAsync(ids, tokenDto.UserId, cancellationToken);
+            return await cmdRepo.HardDeleteAsync(ids, cancellationToken);
         }
         catch (Exception ex)
         {
@@ -83,7 +82,7 @@ public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, Refre
             SessionId = sessionId,
             CSRFToken = Guid.NewGuid(),
             Expires = DateTime.UtcNow.AddDays(7),
-            CurrentState = CurrentStateType.Active
+            isActive = true
         };
     }
 
@@ -111,12 +110,12 @@ public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, Refre
         return new RefreshTokenDto
         {
             Id = entity.Id,
-            CurrentState = entity.CurrentState,
             CSRFToken = entity.CSRFToken,
             Token = entity.Token,
             Expires = entity.Expires,
             UserId = entity.CreatedBy,
-            SessionId = entity.SessionId
+            SessionId = entity.SessionId,
+            isActive = entity.isActive
         };
     }
 
@@ -128,12 +127,12 @@ public class RefreshTokenService : SharedKernelBaseService<TbRefreshToken, Refre
         return new TbRefreshToken
         {
             Id = dto.Id.EmptyIfNull(),
-            CurrentState = dto.CurrentState,
             CSRFToken = dto.CSRFToken,
             Token = dto.Token,
             Expires = dto.Expires,
             CreatedBy = dto.UserId,
-            SessionId = dto.SessionId
+            SessionId = dto.SessionId,
+            isActive = dto.isActive
         };
     }
 

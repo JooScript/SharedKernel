@@ -35,12 +35,9 @@ public interface ICmdBaseService<Dto> where Dto : class
     /// <returns>
     /// Task representing the asynchronous operation with a boolean indicating success
     /// </returns>
-    Task<bool> ActivateAsync(Guid id, CancellationToken cancellationToken);
 
-    Task<bool> DeactivateAsync(Guid id, CancellationToken cancellationToken);
+    Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken);
 
-    Task<bool> DeleteAsync(Guid id, DeleteType deleteType, CancellationToken cancellationToken);
-
-    Task<bool> DeleteAsync(List<Guid> Ids, DeleteType deleteType, CancellationToken cancellationToken);
+    Task<bool> DeleteAsync(List<Guid> Ids, CancellationToken cancellationToken);
 
 }

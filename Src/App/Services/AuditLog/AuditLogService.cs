@@ -25,7 +25,6 @@ public class AuditLogService(
             Entity = entity.Entity,
             EntityId = entity.EntityId,
             Details = entity.Details,
-            CurrentState = entity.CurrentState
         };
     }
 
@@ -39,7 +38,6 @@ public class AuditLogService(
             Entity = dto.Entity,
             EntityId = dto.EntityId,
             Details = dto.Details,
-            CurrentState = dto.CurrentState
         };
     }
 

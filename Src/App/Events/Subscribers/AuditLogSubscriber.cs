@@ -2,7 +2,6 @@
 using SharedKernel.App.Abstractions.Services.Events;
 using SharedKernel.App.Dtos.AuditLog;
 using SharedKernel.App.Events.Args;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Events.Subscribers;
 
@@ -42,7 +41,6 @@ public class AuditLogSubscriber(IAuditLog auditLog)
             Action = args.Operation.ToString(),
             EntityId = args.Entity.Id,
             Entity = entityName,
-            CurrentState = CurrentStateType.Active,
             Details = details
         };
 

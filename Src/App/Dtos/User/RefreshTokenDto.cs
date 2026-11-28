@@ -63,4 +63,6 @@ public class RefreshTokenDto : SharedKernelBaseDto
     [Required(ErrorMessage = "Session ID is required.")]
     public required Guid SessionId { get; set; }
 
+    public required bool isActive { get; set; }
+
 }

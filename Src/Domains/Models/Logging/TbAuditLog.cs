@@ -26,4 +26,6 @@ public partial class TbAuditLog : SharedKernelBaseTable
     /// <example>"Changed email from old@test.com to new@test.com"</example>
     public string? Details { get; set; }
 
+    public bool isActive { get; set; }
+
 }

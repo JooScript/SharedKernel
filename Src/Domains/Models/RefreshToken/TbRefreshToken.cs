@@ -8,6 +8,9 @@ public class TbRefreshToken : SharedKernelBaseTable
 
     public required DateTime Expires { get; set; }
 
+    public required bool isActive { get; set; }
+
     public required Guid SessionId { get; set; }
     public TbUserSession Session { get; set; } = null!;
+
 }

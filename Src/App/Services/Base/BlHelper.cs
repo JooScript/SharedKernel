@@ -10,7 +10,6 @@ public class BlHelper
         dbObject.Id = Guid.Empty;
         dbObject.CreatedBy = loggedInUserId;
         dbObject.CreatedAt = DateTimeOffset.UtcNow;
-        dbObject.CurrentState = CurrentStateType.Active;
 
         return dbObject;
     }

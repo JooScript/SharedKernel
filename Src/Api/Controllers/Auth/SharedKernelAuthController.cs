@@ -466,7 +466,7 @@ public class SharedKernelAuthController(
         string? storedCsrfToken = Request.Headers[csrfTokenHeaderName].FirstOrDefault();
 
         if (storedRefreshTokenDto == null ||
-            storedRefreshTokenDto.CurrentState == CurrentStateType.InActive ||
+            storedRefreshTokenDto.isActive == false ||
             storedRefreshTokenDto.CSRFToken.ToString() != storedCsrfToken ||
             storedRefreshTokenDto.Expires < DateTime.UtcNow)
         {
@@ -523,7 +523,7 @@ public class SharedKernelAuthController(
         string? storedCsrfToken = Request.Headers[csrfTokenHeaderName].FirstOrDefault();
 
         if (storedRefreshToken == null ||
-            storedRefreshToken.CurrentState == CurrentStateType.InActive ||
+            storedRefreshToken.isActive == false ||
             storedRefreshToken.CSRFToken.ToString() != storedCsrfToken ||
             storedRefreshToken.Expires < DateTime.UtcNow)
         {

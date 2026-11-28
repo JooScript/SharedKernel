@@ -180,106 +180,11 @@ public class SharedKernelTableCmdRepo<Tb, TDbContext>(
         }
     }
 
-    public virtual async Task<bool> ChangeStatusAsync(Guid id, Guid userId, CurrentStateType status, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(e => e.Id == id, userId, status, cancellationToken);
-    public virtual async Task<bool> ChangeStatusAsync(IEnumerable<Guid> ids, Guid userId, CurrentStateType status, CancellationToken cancellationToken)
-    {
-        const string methodName = nameof(ChangeStatusAsync);
-
-        if (ids == null)
-        {
-            logger.LogWarning($"Ids collection cannot be null in {methodName}");
-            throw new ArgumentNullException(nameof(ids));
-        }
-
-        if (!ids.Any() || ids.All(id => id == Guid.Empty) || ids.Count() == 0) return false;
-
-        try
-        {
-            var distinctIds = ids.Distinct().ToList();
-            var entities = await dbSet
-                .Where(e => distinctIds.Contains(e.Id))
-                .ToListAsync(cancellationToken);
-
-            // Check if all entities were found
-            if (entities.Count != distinctIds.Count)
-            {
-                var foundIds = entities.Select(e => e.Id).ToList();
-                var missingIds = distinctIds.Except(foundIds).ToList();
-
-                logger.LogWarning($"Some entities not found: {string.Join(", ", missingIds)} in {methodName}");
-                return false;
-            }
-
-            var utcNow = DateTime.UtcNow;
-            foreach (var entity in entities)
-            {
-                entity.CurrentState = status;
-                entity.UpdatedBy = userId;
-                entity.UpdatedAt = utcNow;
-            }
-
-            context.Entry(entities).State = EntityState.Modified;
-            return await context.SaveChangesAsync(cancellationToken) > 0;
-        }
-        catch (Exception ex)
-        {
-            throw new DataAccessException(ex,
-                $"Failed to change status for multiple entities of type {typeof(Tb).Name}");
-        }
-    }
-    public virtual async Task<bool> ChangeStatusAsync(Expression<Func<Tb, bool>> filter, Guid userId, CurrentStateType status, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var entities = await qryRepo.GetTrackedOrLoadAsync(filter, cancellationToken);
-
-            if (entities == null) return false;
-
-            var utcNow = DateTime.UtcNow;
-
-            foreach (var entity in entities)
-            {
-                entity.CurrentState = status;
-                entity.UpdatedBy = userId;
-                entity.UpdatedAt = utcNow;
-            }
-
-            context.Entry(entities).State = EntityState.Modified;
-            return await context.SaveChangesAsync(cancellationToken) > 0;
-        }
-        catch (Exception ex)
-        {
-            throw new DataAccessException(ex, $"Failed to change status for entity of type {typeof(Tb).Name}");
-        }
-    }
-
-    public virtual async Task<bool> ActivateAsync(Guid id, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(id, userId, CurrentStateType.Active, cancellationToken);
-    public virtual async Task<bool> ActivateAsync(IEnumerable<Guid> ids, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(ids, userId, CurrentStateType.Active, cancellationToken);
-    public virtual async Task<bool> ActivateAsync(Expression<Func<Tb, bool>> filter, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(filter, userId, CurrentStateType.Active, cancellationToken);
-
-    public virtual async Task<bool> DeactivateAsync(Guid id, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(id, userId, CurrentStateType.InActive, cancellationToken);
-    public virtual async Task<bool> DeactivateAsync(IEnumerable<Guid> ids, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(ids, userId, CurrentStateType.InActive, cancellationToken);
-    public virtual async Task<bool> DeactivateAsync(Expression<Func<Tb, bool>> filter, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(filter, userId, CurrentStateType.InActive, cancellationToken);
-
-    public virtual async Task<bool> SoftDeleteAsync(Guid id, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(id, userId, CurrentStateType.Deleted, cancellationToken);
-    public virtual async Task<bool> SoftDeleteAsync(IEnumerable<Guid> ids, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(ids, userId, CurrentStateType.Deleted, cancellationToken);
-    public virtual async Task<bool> SoftDeleteAsync(Expression<Func<Tb, bool>> filter, Guid userId, CancellationToken cancellationToken)
-        => await ChangeStatusAsync(filter, userId, CurrentStateType.Deleted, cancellationToken);
-
     public virtual async Task<bool> HardDeleteAsync(Guid id, CancellationToken cancellationToken)
         => await HardDeleteAsync(e => e.Id == id, cancellationToken);
     public virtual async Task<bool> HardDeleteAsync(IEnumerable<Guid> ids, CancellationToken cancellationToken)
     {
-        const string methodName = nameof(ChangeStatusAsync);
+        const string methodName = nameof(HardDeleteAsync);
 
         if (ids == null)
         {

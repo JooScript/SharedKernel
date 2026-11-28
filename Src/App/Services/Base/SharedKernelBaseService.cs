@@ -56,7 +56,7 @@ public abstract class SharedKernelBaseService<Tb, Dto>
     }
 
     public virtual async Task<int> CountAsync(CancellationToken cancellationToken)
-        => await qryRepo.CountAsync(e => e.CurrentState > 0, cancellationToken);
+        => await qryRepo.CountAsync(a => true, cancellationToken);
 
     public virtual async Task<bool> IsExistsAsync(Expression<Func<Tb, bool>> filter, CancellationToken cancellationToken)
         => await qryRepo.IsExistsAsync(filter, cancellationToken);
@@ -121,44 +121,20 @@ public abstract class SharedKernelBaseService<Tb, Dto>
             userQry.LoggedInUserId), cancellationToken);
     }
 
-    public virtual async Task<bool> ChangeStatusAsync(Guid id, CurrentStateType status, CancellationToken cancellationToken)
-    {
-        Tb? entity = await qryRepo.GetByIdAsync(id, cancellationToken);
-
-        if (entity == null) return false;
-
-        CurrentStateType previousState = entity.CurrentState;
-
-        entity.CurrentState = status;
-        Guid userId = userQry.LoggedInUserId;
-        entity.UpdatedBy = userId;
-
-        bool success = await cmdRepo.UpdateAsync(entity, cancellationToken);
-
-        return success;
-    }
-
-    public virtual async Task<bool> ActivateAsync(Guid id, CancellationToken cancellationToken) => await ChangeStatusAsync(id, CurrentStateType.Active, cancellationToken);
-
-    public virtual async Task<bool> DeactivateAsync(Guid id, CancellationToken cancellationToken) => await ChangeStatusAsync(id, CurrentStateType.InActive, cancellationToken);
-
-    public virtual async Task<bool> DeleteAsync(Guid id, DeleteType deleteType, CancellationToken cancellationToken)
+    public virtual async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
     {
         if (!(await CanDeleteAsync(id, cancellationToken)).Success)
             return false;
 
-        if (deleteType == DeleteType.SoftDelete)
-            return await ChangeStatusAsync(id, CurrentStateType.Deleted, cancellationToken);
-        else
-            return await cmdRepo.HardDeleteAsync(id, cancellationToken);
+        return await cmdRepo.HardDeleteAsync(id, cancellationToken);
     }
 
-    public virtual async Task<bool> DeleteAsync(List<Guid> Ids, DeleteType deleteType, CancellationToken cancellationToken)
+    public virtual async Task<bool> DeleteAsync(List<Guid> Ids, CancellationToken cancellationToken)
     {
         bool succeeded = true;
 
         foreach (var id in Ids)
-            succeeded &= await DeleteAsync(id, deleteType, cancellationToken);
+            succeeded &= await DeleteAsync(id, cancellationToken);
 
         return succeeded;
     }
