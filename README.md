@@ -3,6 +3,7 @@
 A reusable **.NET 10** Shared Kernel architected specifically to be **plugged into Clean Architecture solutions**. It encapsulates the foundational boilerplate across all layers—Domain models, Application abstractions & CRUD services, Infrastructure EF Core persistence & generic repositories, and API presentation middlewares & controllers—so new microservices and enterprise applications can be built rapidly on top of a consistent, robust, and tested foundation.
 
 - **Repository:** https://github.com/JooScript/SharedKernel
+- **Toolkit Dependency:** [CS_Utilities](https://github.com/JooScript/CS_Utilities)
 - **Target Framework:** `net10.0`
 - **Solution:** `SharedKernel.sln`
 
@@ -363,6 +364,188 @@ public class ProductsController(IProductService productService) : ControllerBase
 
 ---
 
+## Linking SharedKernel in a Solution (Real-World Example: Sanad-api)
+
+In real-world enterprise architectures like [Sanad-api](file:///d:/Joe/GitHub/Sanad/Sanad-api), `SharedKernel` is linked directly as source projects across Clean Architecture layers rather than as separate pre-compiled binary packages. This provides full debugging transparency, seamless cross-project refactoring, and instant updates across your microservices.
+
+Here is the exact step-by-step workflow used in `Sanad-api` (`D:\Joe\GitHub\Sanad\Sanad-api`) to link `SharedKernel` and its toolkit dependency:
+
+### 1. Workspace Directory Structure
+
+Maintain a clean sibling folder layout on disk:
+
+```
+GitHub/
+├── SharedKernel/                         # https://github.com/JooScript/SharedKernel
+│   ├── SharedKernel.sln
+│   ├── Src/
+│   │   ├── Domains/SharedKernel.Domains.csproj
+│   │   ├── App/SharedKernel.App.csproj
+│   │   ├── Infra/SharedKernel.Infra.csproj
+│   │   └── Api/SharedKernel.Api.csproj
+│   └── Test/
+│       ├── Domains/SharedKernel.Domains.Test.csproj
+│       ├── App/SharedKernel.App.Test.csproj
+│       ├── Infra/SharedKernel.Infra.Test.csproj
+│       └── Api/SharedKernel.Api.Tests.csproj
+│
+├── ToolKits/
+│   └── CS_Utils/                         # Toolkit: https://github.com/JooScript/CS_Utilities
+│       ├── Src/Utils.csproj
+│       └── Test/Utils.Test.csproj
+│
+└── Sanad/
+    └── Sanad-api/                        # Consumer Application
+        ├── Sanad.sln
+        ├── Src/
+        │   ├── Domains/Sanad.Domains.csproj
+        │   ├── App/Sanad.App.csproj
+        │   ├── Infra/Sanad.Infra.csproj
+        │   └── Api/Sanad.Api.csproj
+        └── Test/
+            ├── Domains/Sanad.Domains.Test.csproj
+            └── Api/Sanad.Api.Test.csproj
+```
+
+### 2. Clone Repositories
+
+Clone both the Shared Kernel and its foundational toolkit [CS_Utilities](https://github.com/JooScript/CS_Utilities) into your workspace:
+
+```bash
+# Clone Toolkit into ToolKits/CS_Utils
+git clone https://github.com/JooScript/CS_Utilities.git ToolKits/CS_Utils
+
+# Clone SharedKernel
+git clone https://github.com/JooScript/SharedKernel.git SharedKernel
+```
+
+> [!NOTE]
+> `SharedKernel.App` and `SharedKernel.Infra` rely on the **CS_Utilities** toolkit (`https://github.com/JooScript/CS_Utilities`) at `..\..\..\ToolKits\CS_Utils\Src\Utils.csproj` for core utility functions and cross-cutting helpers.
+
+### 3. Add SharedKernel to Your Solution File (`Sanad.sln`)
+
+Add `SharedKernel` projects into a dedicated solution folder so they are grouped cleanly in Visual Studio / Rider:
+
+```bash
+cd Sanad/Sanad-api
+
+# Add Core SharedKernel projects into the "SharedKernel" solution folder
+dotnet sln Sanad.sln add ../../SharedKernel/Src/Domains/SharedKernel.Domains.csproj --solution-folder "SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Src/App/SharedKernel.App.csproj --solution-folder "SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Src/Infra/SharedKernel.Infra.csproj --solution-folder "SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Src/Api/SharedKernel.Api.csproj --solution-folder "SharedKernel"
+
+# (Optional) Add SharedKernel Test projects into "Test/SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Test/Domains/SharedKernel.Domains.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Test/App/SharedKernel.App.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Test/Infra/SharedKernel.Infra.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln Sanad.sln add ../../SharedKernel/Test/Api/SharedKernel.Api.Tests.csproj --solution-folder "Test/SharedKernel"
+```
+
+### 4. Link Layer-by-Layer Project References (`.csproj`)
+
+In Clean Architecture, each layer in your consumer project references only its matching layer in `SharedKernel`:
+
+#### A. Domain Layer (`Sanad.Domains.csproj`)
+```bash
+dotnet add Src/Domains/Sanad.Domains.csproj reference ../../../../SharedKernel/Src/Domains/SharedKernel.Domains.csproj
+```
+Or directly in `Src/Domains/Sanad.Domains.csproj`:
+```xml
+<ItemGroup>
+    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Domains\SharedKernel.Domains.csproj" />
+</ItemGroup>
+```
+
+#### B. Application Layer (`Sanad.App.csproj`)
+```bash
+dotnet add Src/App/Sanad.App.csproj reference ../../../../SharedKernel/Src/App/SharedKernel.App.csproj
+```
+Or directly in `Src/App/Sanad.App.csproj`:
+```xml
+<ItemGroup>
+    <ProjectReference Include="..\..\..\..\SharedKernel\Src\App\SharedKernel.App.csproj" />
+    <ProjectReference Include="..\Domains\Sanad.Domains.csproj" />
+</ItemGroup>
+```
+
+#### C. Infrastructure Layer (`Sanad.Infra.csproj`)
+```bash
+dotnet add Src/Infra/Sanad.Infra.csproj reference ../../../../SharedKernel/Src/Infra/SharedKernel.Infra.csproj
+```
+Or directly in `Src/Infra/Sanad.Infra.csproj`:
+```xml
+<ItemGroup>
+    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Infra\SharedKernel.Infra.csproj" />
+    <ProjectReference Include="..\App\Sanad.App.csproj" />
+    <ProjectReference Include="..\Domains\Sanad.Domains.csproj" />
+</ItemGroup>
+```
+
+#### D. Presentation / Web API Layer (`Sanad.Api.csproj`)
+```bash
+dotnet add Src/Api/Sanad.Api.csproj reference ../../../../SharedKernel/Src/Api/SharedKernel.Api.csproj
+```
+Or directly in `Src/Api/Sanad.Api.csproj`:
+```xml
+<ItemGroup>
+    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Api\SharedKernel.Api.csproj" />
+    <ProjectReference Include="..\App\Sanad.App.csproj" />
+    <ProjectReference Include="..\Infra\Sanad.Infra.csproj" />
+</ItemGroup>
+```
+
+---
+
+### 5. Consumption Patterns in Code (from Sanad-api)
+
+#### Domain Base Table (`Sanad.Domains`)
+Define an abstract base table inheriting from `SharedKernelBaseTable` so all business entities inherit audit fields, primary keys, and state tracking:
+```csharp
+using SharedKernel.Domains.Models.Base;
+
+namespace Sanad.Domains.Models.Base;
+
+public abstract class BaseTable : SharedKernelBaseTable
+{
+}
+```
+
+#### Database Context (`Sanad.Infra`)
+Derive your application DbContext from `SharedKernelDbContext<TUser, TRole>`:
+```csharp
+using Microsoft.EntityFrameworkCore;
+using Sanad.Domains.Models.Identity;
+using SharedKernel.Infra.Context;
+
+namespace Sanad.Infra.Context;
+
+public partial class SanadDbContext : SharedKernelDbContext<TbUser, TbRole>
+{
+    public SanadDbContext(DbContextOptions<SanadDbContext> options) : base(options) { }
+}
+```
+
+#### Full Auth Controller Inheritance (`Sanad.Api`)
+Inherit directly from `SharedKernelAuthController` to gain out-of-the-box endpoints for registration, login, logout, refresh tokens, email confirmation, password resets, and 2FA:
+```csharp
+using Microsoft.Extensions.Logging;
+using SharedKernel.Api.Controllers.Auth;
+using SharedKernel.App.Abstractions.Services.Auth;
+
+namespace Sanad.Api.Controllers.Auth;
+
+public class AuthController(
+    IToken tokenService,
+    IUserQry userQryService,
+    IUserCmd userCmdService,
+    IRefreshToken refreshTokenService,
+    ILogger<AuthController> logger)
+    : SharedKernelAuthController(tokenService, userQryService, userCmdService, refreshTokenService, logger);
+```
+
+---
+
 ## Configuration (`appsettings.json`)
 
 Configure JWT settings and Email settings to power authentication, refresh token rotation, and emailing:
@@ -406,11 +589,13 @@ Configure JWT settings and Email settings to power authentication, refresh token
 
 - **SDK:** .NET 10.0+
 - **IDE:** Visual Studio 2022 / 2026, VS Code, or JetBrains Rider
-- **Dependencies:** Sibling toolkits (`..\ToolKits\CS_Utils\Src\Utils.csproj`)
+- **Dependencies:** Sibling toolkit [CS_Utilities](https://github.com/JooScript/CS_Utilities) (`..\ToolKits\CS_Utils\Src\Utils.csproj`)
 
 ```bash
-# Clone the repository
-git clone https://github.com/JooScript/SharedKernel.git
+# Clone the Toolkit and SharedKernel into sibling folders
+git clone https://github.com/JooScript/CS_Utilities.git ToolKits/CS_Utils
+git clone https://github.com/JooScript/SharedKernel.git SharedKernel
+
 cd SharedKernel
 
 # Build the solution
