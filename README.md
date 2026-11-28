@@ -364,18 +364,18 @@ public class ProductsController(IProductService productService) : ControllerBase
 
 ---
 
-## Linking SharedKernel in a Solution (Real-World Example: Sanad-api)
+## Linking SharedKernel into a Clean Architecture Solution
 
-In real-world enterprise architectures like [Sanad-api](file:///d:/Joe/GitHub/Sanad/Sanad-api), `SharedKernel` is linked directly as source projects across Clean Architecture layers rather than as separate pre-compiled binary packages. This provides full debugging transparency, seamless cross-project refactoring, and instant updates across your microservices.
+Linking `SharedKernel` directly as source projects across Clean Architecture layers (instead of relying on pre-compiled binary packages) provides full debugging transparency, seamless cross-project refactoring, and instant updates across microservices.
 
-Here is the exact step-by-step workflow used in `Sanad-api` (`D:\Joe\GitHub\Sanad\Sanad-api`) to link `SharedKernel` and its toolkit dependency:
+Here is the exact step-by-step linking procedure to set up a consuming project alongside `SharedKernel` and its toolkit dependency:
 
 ### 1. Workspace Directory Structure
 
 Maintain a clean sibling folder layout on disk:
 
 ```
-GitHub/
+workspace/
 ├── SharedKernel/                         # https://github.com/JooScript/SharedKernel
 │   ├── SharedKernel.sln
 │   ├── Src/
@@ -394,17 +394,16 @@ GitHub/
 │       ├── Src/Utils.csproj
 │       └── Test/Utils.Test.csproj
 │
-└── Sanad/
-    └── Sanad-api/                        # Consumer Application
-        ├── Sanad.sln
-        ├── Src/
-        │   ├── Domains/Sanad.Domains.csproj
-        │   ├── App/Sanad.App.csproj
-        │   ├── Infra/Sanad.Infra.csproj
-        │   └── Api/Sanad.Api.csproj
-        └── Test/
-            ├── Domains/Sanad.Domains.Test.csproj
-            └── Api/Sanad.Api.Test.csproj
+└── MyCleanApp/                           # Your Application
+    ├── MyCleanApp.sln
+    ├── Src/
+    │   ├── Domains/MyCleanApp.Domains.csproj
+    │   ├── App/MyCleanApp.App.csproj
+    │   ├── Infra/MyCleanApp.Infra.csproj
+    │   └── Api/MyCleanApp.Api.csproj
+    └── Test/
+        ├── Domains/MyCleanApp.Domains.Test.csproj
+        └── Api/MyCleanApp.Api.Tests.csproj
 ```
 
 ### 2. Clone Repositories
@@ -422,118 +421,118 @@ git clone https://github.com/JooScript/SharedKernel.git SharedKernel
 > [!NOTE]
 > `SharedKernel.App` and `SharedKernel.Infra` rely on the **CS_Utilities** toolkit (`https://github.com/JooScript/CS_Utilities`) at `..\..\..\ToolKits\CS_Utils\Src\Utils.csproj` for core utility functions and cross-cutting helpers.
 
-### 3. Add SharedKernel to Your Solution File (`Sanad.sln`)
+### 3. Add SharedKernel to Your Solution File (`MyCleanApp.sln`)
 
 Add `SharedKernel` projects into a dedicated solution folder so they are grouped cleanly in Visual Studio / Rider:
 
 ```bash
-cd Sanad/Sanad-api
+cd MyCleanApp
 
 # Add Core SharedKernel projects into the "SharedKernel" solution folder
-dotnet sln Sanad.sln add ../../SharedKernel/Src/Domains/SharedKernel.Domains.csproj --solution-folder "SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Src/App/SharedKernel.App.csproj --solution-folder "SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Src/Infra/SharedKernel.Infra.csproj --solution-folder "SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Src/Api/SharedKernel.Api.csproj --solution-folder "SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Src/Domains/SharedKernel.Domains.csproj --solution-folder "SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Src/App/SharedKernel.App.csproj --solution-folder "SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Src/Infra/SharedKernel.Infra.csproj --solution-folder "SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Src/Api/SharedKernel.Api.csproj --solution-folder "SharedKernel"
 
 # (Optional) Add SharedKernel Test projects into "Test/SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Test/Domains/SharedKernel.Domains.Test.csproj --solution-folder "Test/SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Test/App/SharedKernel.App.Test.csproj --solution-folder "Test/SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Test/Infra/SharedKernel.Infra.Test.csproj --solution-folder "Test/SharedKernel"
-dotnet sln Sanad.sln add ../../SharedKernel/Test/Api/SharedKernel.Api.Tests.csproj --solution-folder "Test/SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Test/Domains/SharedKernel.Domains.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Test/App/SharedKernel.App.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Test/Infra/SharedKernel.Infra.Test.csproj --solution-folder "Test/SharedKernel"
+dotnet sln MyCleanApp.sln add ../SharedKernel/Test/Api/SharedKernel.Api.Tests.csproj --solution-folder "Test/SharedKernel"
 ```
 
 ### 4. Link Layer-by-Layer Project References (`.csproj`)
 
 In Clean Architecture, each layer in your consumer project references only its matching layer in `SharedKernel`:
 
-#### A. Domain Layer (`Sanad.Domains.csproj`)
+#### A. Domain Layer (`MyCleanApp.Domains.csproj`)
 ```bash
-dotnet add Src/Domains/Sanad.Domains.csproj reference ../../../../SharedKernel/Src/Domains/SharedKernel.Domains.csproj
+dotnet add Src/Domains/MyCleanApp.Domains.csproj reference ../../../SharedKernel/Src/Domains/SharedKernel.Domains.csproj
 ```
-Or directly in `Src/Domains/Sanad.Domains.csproj`:
+Or directly in `Src/Domains/MyCleanApp.Domains.csproj`:
 ```xml
 <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Domains\SharedKernel.Domains.csproj" />
+    <ProjectReference Include="..\..\..\SharedKernel\Src\Domains\SharedKernel.Domains.csproj" />
 </ItemGroup>
 ```
 
-#### B. Application Layer (`Sanad.App.csproj`)
+#### B. Application Layer (`MyCleanApp.App.csproj`)
 ```bash
-dotnet add Src/App/Sanad.App.csproj reference ../../../../SharedKernel/Src/App/SharedKernel.App.csproj
+dotnet add Src/App/MyCleanApp.App.csproj reference ../../../SharedKernel/Src/App/SharedKernel.App.csproj
 ```
-Or directly in `Src/App/Sanad.App.csproj`:
+Or directly in `Src/App/MyCleanApp.App.csproj`:
 ```xml
 <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SharedKernel\Src\App\SharedKernel.App.csproj" />
-    <ProjectReference Include="..\Domains\Sanad.Domains.csproj" />
+    <ProjectReference Include="..\..\..\SharedKernel\Src\App\SharedKernel.App.csproj" />
+    <ProjectReference Include="..\Domains\MyCleanApp.Domains.csproj" />
 </ItemGroup>
 ```
 
-#### C. Infrastructure Layer (`Sanad.Infra.csproj`)
+#### C. Infrastructure Layer (`MyCleanApp.Infra.csproj`)
 ```bash
-dotnet add Src/Infra/Sanad.Infra.csproj reference ../../../../SharedKernel/Src/Infra/SharedKernel.Infra.csproj
+dotnet add Src/Infra/MyCleanApp.Infra.csproj reference ../../../SharedKernel/Src/Infra/SharedKernel.Infra.csproj
 ```
-Or directly in `Src/Infra/Sanad.Infra.csproj`:
+Or directly in `Src/Infra/MyCleanApp.Infra.csproj`:
 ```xml
 <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Infra\SharedKernel.Infra.csproj" />
-    <ProjectReference Include="..\App\Sanad.App.csproj" />
-    <ProjectReference Include="..\Domains\Sanad.Domains.csproj" />
+    <ProjectReference Include="..\..\..\SharedKernel\Src\Infra\SharedKernel.Infra.csproj" />
+    <ProjectReference Include="..\App\MyCleanApp.App.csproj" />
+    <ProjectReference Include="..\Domains\MyCleanApp.Domains.csproj" />
 </ItemGroup>
 ```
 
-#### D. Presentation / Web API Layer (`Sanad.Api.csproj`)
+#### D. Presentation / Web API Layer (`MyCleanApp.Api.csproj`)
 ```bash
-dotnet add Src/Api/Sanad.Api.csproj reference ../../../../SharedKernel/Src/Api/SharedKernel.Api.csproj
+dotnet add Src/Api/MyCleanApp.Api.csproj reference ../../../SharedKernel/Src/Api/SharedKernel.Api.csproj
 ```
-Or directly in `Src/Api/Sanad.Api.csproj`:
+Or directly in `Src/Api/MyCleanApp.Api.csproj`:
 ```xml
 <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SharedKernel\Src\Api\SharedKernel.Api.csproj" />
-    <ProjectReference Include="..\App\Sanad.App.csproj" />
-    <ProjectReference Include="..\Infra\Sanad.Infra.csproj" />
+    <ProjectReference Include="..\..\..\SharedKernel\Src\Api\SharedKernel.Api.csproj" />
+    <ProjectReference Include="..\App\MyCleanApp.App.csproj" />
+    <ProjectReference Include="..\Infra\MyCleanApp.Infra.csproj" />
 </ItemGroup>
 ```
 
 ---
 
-### 5. Consumption Patterns in Code (from Sanad-api)
+### 5. Consumption Patterns in Code
 
-#### Domain Base Table (`Sanad.Domains`)
+#### Domain Base Table (`MyCleanApp.Domains`)
 Define an abstract base table inheriting from `SharedKernelBaseTable` so all business entities inherit audit fields, primary keys, and state tracking:
 ```csharp
 using SharedKernel.Domains.Models.Base;
 
-namespace Sanad.Domains.Models.Base;
+namespace MyCleanApp.Domains.Models.Base;
 
 public abstract class BaseTable : SharedKernelBaseTable
 {
 }
 ```
 
-#### Database Context (`Sanad.Infra`)
+#### Database Context (`MyCleanApp.Infra`)
 Derive your application DbContext from `SharedKernelDbContext<TUser, TRole>`:
 ```csharp
 using Microsoft.EntityFrameworkCore;
-using Sanad.Domains.Models.Identity;
+using MyCleanApp.Domains.Models.Identity;
 using SharedKernel.Infra.Context;
 
-namespace Sanad.Infra.Context;
+namespace MyCleanApp.Infra.Context;
 
-public partial class SanadDbContext : SharedKernelDbContext<TbUser, TbRole>
+public partial class AppDbContext : SharedKernelDbContext<AppUser, AppRole>
 {
-    public SanadDbContext(DbContextOptions<SanadDbContext> options) : base(options) { }
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 }
 ```
 
-#### Full Auth Controller Inheritance (`Sanad.Api`)
+#### Full Auth Controller Inheritance (`MyCleanApp.Api`)
 Inherit directly from `SharedKernelAuthController` to gain out-of-the-box endpoints for registration, login, logout, refresh tokens, email confirmation, password resets, and 2FA:
 ```csharp
 using Microsoft.Extensions.Logging;
 using SharedKernel.Api.Controllers.Auth;
 using SharedKernel.App.Abstractions.Services.Auth;
 
-namespace Sanad.Api.Controllers.Auth;
+namespace MyCleanApp.Api.Controllers.Auth;
 
 public class AuthController(
     IToken tokenService,
