@@ -1,193 +1,424 @@
 # SharedKernel
 
-A reusable **.NET 10** shared kernel for ASP.NET Core applications. It bundles the common building blocks (domain models, data access, business logic, and API infrastructure) that are repeated across projects, so new services can be built on top of a consistent, tested foundation instead of re-implementing the same plumbing.
+A reusable **.NET 10** Shared Kernel architected specifically to be **plugged into Clean Architecture solutions**. It encapsulates the foundational boilerplate across all layers—Domain models, Application abstractions & CRUD services, Infrastructure EF Core persistence & generic repositories, and API presentation middlewares & controllers—so new microservices and enterprise applications can be built rapidly on top of a consistent, robust, and tested foundation.
 
 - **Repository:** https://github.com/JooScript/SharedKernel
-- **Target framework:** `net10.0`
+- **Target Framework:** `net10.0`
 - **Solution:** `SharedKernel.sln`
 
-## Features
+---
 
-### Domain layer (`SharedKernel.Domains`)
-- `SharedKernelBaseTable` base entity with `Id`, `CurrentState`, `CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`.
-- Common value types/enums: `CurrentStateType` (`Deleted`, `Active`, `InActive`), `SaveResultType`, `ValidationResult`, `StrEnum`.
-- Domain models for refresh tokens, user sessions, and audit logs.
+## Clean Architecture Integration
 
-### Data access layer (`SharedKernel.Da`)
-- Generic EF Core `DbContext` (`SharedKernelDbContext<TUser, TRole>`) built on `IdentityDbContext`, with global conventions (string max length 100) and automatic base-table configuration (keys, audit columns, soft-delete state, user FKs).
-- Identity: `SharedKernelAppUser`, `SharedKernelAppRole`.
-- Repository contracts & implementations:
-  - `ISharedKernelQueryRepo<T>` / `SharedKernelQueryRepo<T, TDbContext>` — filtering, projection, paging, counting, existence checks.
-  - `ISharedKernelTableQryRepo<T, TDbContext>` / `SharedKernelTableQryRepo<,>` — table-specific queries (`GetByIdAsync`, `GetByIdsAsync`, tracked loading).
-  - `ISharedKernelTableCmdRepo<Tb, TDbContext>` / `SharedKernelTableCmdRepo<,>` — add/update, status changes (activate/deactivate/soft & hard delete).
-  - `ISharedKernelViewRepo<Vw, TDbContext>` / `SharedKernelViewRepo<,>` — read-only views.
-  - `ISharedKernelUnitOfWork<TDbContext>` / `SharedKernelUnitOfWork<>` — transactions (`BeginTransactionAsync`, `CommitAsync`, `RollbackAsync`, `SaveChangesAsync`).
-- EF Core configurations for `TbAuditLog`, `TbRefreshToken`, `TbUserSession`.
-- `DataAccessException` for consistent data-layer error reporting.
+`SharedKernel` is designed following the **Clean Architecture (Onion Architecture)** dependency rule: **dependencies point strictly inward**. Each library project in `SharedKernel` mirrors the corresponding layer in a Clean Architecture project, allowing you to plug them directly into your solution layer by layer.
 
-### Business logic layer (`SharedKernel.Bl`)
-- `SharedKernelBaseService<Tb, Dto, TDbContext>` — generic CRUD service (get all/by id, count, exists, add, duplicate, update, activate/deactivate, soft/hard delete) with `ToDto`/`ToEntity` mapping hooks.
-- `BlHelper` — normalization helpers for add/update (sets audit fields & initial state).
-- Auth services: `RefreshTokenService<TDbContext>` (token generation, rotation, deactivation).
-- `AuditLogService<TDbContext>` + `AuditLogSubscriber<TDbContext>` for automatic audit logging of CRUD events.
-- `EmailingService` (SMTP/Gmail) implementing `IEmailing`.
-- Events: `CrudPublisher` + event args (`EntityCreated`, `EntityUpdated`, `EntityStatusChanged`).
-- Exceptions: `BusinessLogicException`, `MappingException`, `NotFoundException`.
-- Validation attributes: `FutureDateAttribute`, `NotFutureDateAttribute`, `GreaterThanZeroAttribute`.
-- Constants/enums: `SystemRoles` (`Admin`, `User`), `DeleteType`, `SaveModeType`, `FilterMode`.
-- Models: `PagedQuery`, `Filter`, `JwtSettings`, `EmailSettings`, `EntityValidationResult`.
-- DTOs: base DTO, user/auth DTOs (`CreateUserDto`, `RegisterDto`, `LoginDto`, `LogInResultDto`, `UserDto`, `UserResultDto`, `ForgotPasswordDto`, `ResetPasswordDto`, `RefreshTokenDto`), `AuditLogDto`.
-- Localization resources: `ResMessages`, `ResLabels`, `ResActions`.
+```mermaid
+flowchart TB
+    subgraph ConsumingApp["Your Clean Architecture Application"]
+        subgraph ConsumingApi["Presentation / Web API Layer"]
+            MyAppApi["Controllers, Program.cs, Middlewares"]
+        end
+        subgraph ConsumingInfra["Infrastructure Layer"]
+            MyAppInfra["AppDbContext, Specific Repos, External Adapters"]
+        end
+        subgraph ConsumingAppLayer["Application Layer"]
+            MyAppUseCases["Use Cases, Feature Services, DTOs, Mappings"]
+        end
+        subgraph ConsumingDomain["Domain Layer"]
+            MyAppDomain["Entities, Aggregates, Domain Enums"]
+        end
+    end
 
-### API layer (`SharedKernel.Api`)
-- Standardized `ApiResponse<T>` wrapper and `HeaderPagination` model.
-- `AuthController<TDbContext>` — full auth flow: register, create admin/user, login, logout, email confirmation, forgot/reset password, refresh access/refresh tokens (rotation), 2FA flag.
-- User services: `BaseUserCmdService<TDbContext, AppUser>` (registration, login, confirmation, password reset, role assignment) and `BaseUserQryService<AppUser>` (queries, claims, roles).
-- `TokenService` — JWT access tokens + secure refresh tokens.
-- `UserSessionService<TDbContext>` — session tracking (user agent, IP).
-- Middlewares: `ErrorHandlingMiddleware` (RFC 7807 problem details), `IdempotencyMiddleware` (in-memory cache by `Idempotency-Key`), `EventsSubscriptionMiddleware`.
-- `TrimStringsFilter` action filter.
-- Constants: `HeadersConsts`, `RateLimitingPolicies`.
-- `ServiceCollectionExtensions.AddSharedKernel()` — registers all shared services.
+    subgraph SK["SharedKernel (Plug-in Foundation)"]
+        SKApi["SharedKernel.Api<br/>(Middlewares, ApiResponse, AuthController, TokenService)"]
+        SKInfra["SharedKernel.Infra<br/>(SharedKernelDbContext, Generic Repos, UnitOfWork, Identity)"]
+        SKApp["SharedKernel.App<br/>(Base Services, Repo/Auth Abstractions, Events, DTOs)"]
+        SKDomain["SharedKernel.Domains<br/>(SharedKernelBaseTable, CurrentState, SaveResultType)"]
+    end
 
-## Project structure
+    MyAppApi -->|"references"| SKApi
+    MyAppInfra -->|"references"| SKInfra
+    MyAppUseCases -->|"references"| SKApp
+    MyAppDomain -->|"references"| SKDomain
+
+    ConsumingApi --> ConsumingAppLayer
+    ConsumingInfra --> ConsumingAppLayer
+    ConsumingInfra --> ConsumingDomain
+    ConsumingAppLayer --> ConsumingDomain
+
+    SKApi --> SKApp
+    SKInfra --> SKApp
+    SKInfra --> SKDomain
+    SKApp --> SKDomain
+```
+
+### Layer Mapping Matrix
+
+| Clean Architecture Layer | Consuming Project References | SharedKernel Package / Project | What It Supplies |
+| :--- | :--- | :--- | :--- |
+| **Domain** | Core business entities | `SharedKernel.Domains` | `SharedKernelBaseTable` (audit + soft delete), `CurrentStateType`, `SaveResultType`, `ValidationResult`, logging and auth entities (`TbAuditLog`, `TbRefreshToken`, `TbUserSession`). **Zero dependencies.** |
+| **Application** | Use cases & interfaces | `SharedKernel.App` | Generic CRUD service `SharedKernelBaseService<Tb, Dto>`, repo abstractions (`ISharedKernelTableCmdRepo`, `ISharedKernelTableQryRepo`, `ISharedKernelUnitOfWork`), auth contracts (`IToken`, `IUserCmd`, `IUserQry`, `IRefreshToken`), audit pub/sub events (`ICrudPublisher`, `IAuditLogSubscriber`), DTOs, validation attributes, and localized resources. |
+| **Infrastructure** | Persistence & external tech | `SharedKernel.Infra` | `SharedKernelDbContext<TUser, TRole>` with automated EF Core conventions, generic repositories (`SharedKernelTableCmdRepo`, `SharedKernelTableQryRepo`, `SharedKernelViewRepo`), Unit of Work implementation, and ASP.NET Core Identity integration. |
+| **API / Presentation**| Entry point & HTTP boundary | `SharedKernel.Api` | `AddSharedKernel()` DI extension, `SharedKernelAuthController` (full authentication flow), RFC 7807 `ErrorHandlingMiddleware`, `IdempotencyMiddleware`, `EventsSubscriptionMiddleware`, `ApiResponse<T>` envelope, and filters. |
+
+---
+
+## Project Structure
+
+> Clean, git-tracked solution hierarchy (omitting build outputs such as `bin/`, `obj/`, IDE caches, and temporary files per `.gitignore`):
 
 ```
 SharedKernel/
 ├── SharedKernel.sln
+├── .gitignore
+├── README.md
 ├── Src/
-│   ├── Domains/        # Domain models & value types
-│   ├── Da/             # Data access (DbContext, repos, UoW, identity, config)
-│   ├── Bl/             # Business logic (services, DTOs, events, validation)
-│   └── Api/            # API (controllers, middlewares, models, filters)
-├── Test/
-│   ├── Domains/        # Domain tests
-│   ├── Da/             # Data access tests (EF InMemory)
-│   ├── Bl/             # Business logic tests (Moq)
-│   └── Api/            # API tests (Moq)
-└── .github/workflows/  # (empty)
+│   ├── Domains/                                # Enterprise Domain Core (No dependencies)
+│   │   ├── Models/
+│   │   │   ├── Base/
+│   │   │   │   └── SharedKernelBaseTable.cs    # Id (Guid), CreatedAt/By, UpdatedAt/By, CurrentState
+│   │   │   ├── Logging/
+│   │   │   │   └── TbAuditLog.cs               # Audit log entity
+│   │   │   ├── RefreshToken/
+│   │   │   │   ├── TbRefreshToken.cs           # Refresh token with rotation support
+│   │   │   │   └── TbUserSession.cs            # Session tracking (UserAgent, IP)
+│   │   │   └── PageReuslt.cs
+│   │   ├── Types/
+│   │   │   ├── CurrentState.cs                 # CurrentStateType (Deleted = 0, Active = 1, InActive = 2)
+│   │   │   ├── SaveResultType.cs               # Operation status & affected EntityId
+│   │   │   ├── StrEnum.cs                      # String-based enum pattern
+│   │   │   └── ValidationResult.cs
+│   │   └── SharedKernel.Domains.csproj
+│   │
+│   ├── App/                                    # Application Use Cases & Abstractions
+│   │   ├── Abstractions/
+│   │   │   ├── Repos/                          # ISharedKernelQueryRepo, TableQry, TableCmd, View, UnitOfWork
+│   │   │   └── Services/                       # IBaseService, ICmdBaseService, IQryBaseService, IMapper,
+│   │   │                                       # IToken, IUserCmd, IUserQry, IRefreshToken, IEmailing,
+│   │   │                                       # ICrudPublisher, IAuditLogSubscriber, IAuditLog
+│   │   ├── Constants/                          # SystemRoles (Admin, User)
+│   │   ├── Dtos/                               # Base DTOs, User/Auth DTOs, AuditLogDto, Validation attributes
+│   │   ├── Enums/                              # DeleteType, SaveModeType, FilterMode, EntityEnums
+│   │   ├── Events/                             # CrudPublisher, AuditLogSubscriber, CrudEventArgs
+│   │   ├── Exceptions/                         # BusinessLogicException, MappingException, NotFoundException
+│   │   ├── Models/                             # JwtSettings, EmailSettings, PagedQuery
+│   │   ├── Resources/                          # ResActions, ResLabels, ResMessages (.resx localization)
+│   │   ├── Services/                           # SharedKernelBaseService (generic CRUD), BlHelper,
+│   │   │                                       # RefreshTokenService, AuditLogService, EmailingService
+│   │   └── SharedKernel.App.csproj
+│   │
+│   ├── Infra/                                  # Persistence & External Infrastructure
+│   │   ├── Config/                             # EF Core entity configurations (AuditLog, RefreshToken, UserSession)
+│   │   ├── Context/                            # SharedKernelDbContext<TUser, TRole> (IdentityDbContext + conventions)
+│   │   ├── Exceptions/                         # DataAccessException
+│   │   ├── Identity/                           # SharedKernelAppUser, SharedKernelAppRole
+│   │   ├── Repos/                              # SharedKernelQueryRepo, TableQryRepo, TableCmdRepo, ViewRepo, UnitOfWork
+│   │   └── SharedKernel.Infra.csproj
+│   │
+│   └── Api/                                    # Presentation & Web API Infrastructure
+│       ├── Constants/                          # HeadersConsts, RateLimitingPlices
+│       ├── Controllers/Auth/                   # SharedKernelAuthController (register, login, refresh, 2FA, password)
+│       ├── Exceptions/                         # ApiException
+│       ├── Extentions/                         # ServiceCollectionExtensions (AddSharedKernel)
+│       ├── Filters/                            # TrimStringsFilter
+│       ├── Middlewares/                        # ErrorHandlingMiddleware (RFC 7807), IdempotencyMiddleware, EventsSubscriptionMiddleware
+│       ├── Models/                             # ApiResponse<T>, HeaderPagination
+│       ├── Services/                           # TokenService (JWT), BaseUserCmdService, BaseUserQryService, UserSessionService
+│       └── SharedKernel.Api.csproj
+│
+└── Test/
+    ├── Domains/                                # SharedKernel.Domains.Test (Domain models & value types)
+    ├── App/                                    # SharedKernel.App.Test (Application services, events, validators)
+    ├── Infra/                                  # SharedKernel.Infra.Test (EF Core InMemory repos & Unit of Work)
+    └── Api/                                    # SharedKernel.Api.Tests (Controllers, middlewares, filters, DI)
 ```
 
-The solution also references two sibling toolkits (see **Prerequisites**):
-- `..\ToolKits\CS_Utils\Src\Utils.csproj`
-- `..\ToolKits\ZatcaKit\src\ZatcaKit.csproj`
+---
 
-## Prerequisites
+## Step-by-Step Example: Plugging Into a Clean Architecture Project
 
-- .NET SDK 10.0+
-- Visual Studio 2022 (17.x) or compatible IDE
-- The sibling `ToolKits` folder (`CS_Utils`, `ZatcaKit`) at `D:\Joe\GitHub\ToolKits` (or adjust the project references in the `.csproj` files).
+Here is a practical, end-to-end walkthrough showing how an application (e.g. an e-commerce catalog with a `Product` entity) plugs `SharedKernel` into each of its Clean Architecture layers.
 
-## Getting started
-
-### 1. Clone
-
-```bash
-git clone https://github.com/JooScript/SharedKernel.git
-cd SharedKernel
+```
+MySolution/
+├── MySolution.Domain/          --> references SharedKernel.Domains
+├── MySolution.Application/     --> references SharedKernel.App (& MySolution.Domain)
+├── MySolution.Infrastructure/  --> references SharedKernel.Infra (& MySolution.Application)
+└── MySolution.Api/             --> references SharedKernel.Api (& MySolution.Infrastructure)
 ```
 
-### 2. Build
+### 1. Domain Layer (`MySolution.Domain`)
 
-```bash
-dotnet build SharedKernel.sln
-```
-
-### 3. Run tests
-
-```bash
-dotnet test SharedKernel.sln
-```
-
-Tests use xUnit, Moq, and EF Core InMemory.
-
-## Usage in a consuming application
-
-### Register shared services
+Inherit your domain entities from `SharedKernelBaseTable`. This automatically equips your entity with GUID primary key `Id`, audit tracking (`CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`), and lifecycle management via `CurrentState`.
 
 ```csharp
-builder.Services.AddSharedKernel();
+using SharedKernel.Domains.Models.Base;
+
+namespace MySolution.Domain.Entities;
+
+public class Product : SharedKernelBaseTable
+{
+    public string Name { get; set; } = string.Empty;
+    public string Sku { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public int StockQuantity { get; set; }
+}
 ```
 
-### Configure options (`appsettings.json`)
+---
+
+### 2. Application Layer (`MySolution.Application`)
+
+Define your Data Transfer Object (DTO) and derive your feature service from `SharedKernelBaseService<Tb, Dto>`. This instantly provides complete asynchronous CRUD capabilities (`GetAllAsync`, `GetByIdAsync`, `CountAsync`, `IsExistsAsync`, `AddAsync`, `UpdateAsync`, `ChangeStatusAsync`, `SoftDeleteAsync`, `HardDeleteAsync`) with audit normalization.
+
+```csharp
+// DTO definition
+using SharedKernel.App.Dtos.Base;
+
+namespace MySolution.Application.Dtos;
+
+public class ProductDto : SharedKernelBaseDto
+{
+    public string Name { get; set; } = string.Empty;
+    public string Sku { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public int StockQuantity { get; set; }
+}
+```
+
+```csharp
+// Feature service implementation
+using MySolution.Application.Dtos;
+using MySolution.Domain.Entities;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.App.Abstractions.Services.Auth;
+using SharedKernel.App.Services.Base;
+
+namespace MySolution.Application.Services;
+
+public interface IProductService : SharedKernel.App.Abstractions.Services.Base.IBaseService<Product, ProductDto>
+{
+}
+
+public class ProductService(
+    ISharedKernelTableCmdRepo<Product> cmdRepo,
+    ISharedKernelTableQryRepo<Product> qryRepo,
+    IUserQry userQry)
+    : SharedKernelBaseService<Product, ProductDto>(cmdRepo, qryRepo, userQry), IProductService
+{
+    public override ProductDto ToDto(Product entity) => new()
+    {
+        Id = entity.Id,
+        Name = entity.Name,
+        Sku = entity.Sku,
+        Price = entity.Price,
+        StockQuantity = entity.StockQuantity,
+        CurrentState = entity.CurrentState
+    };
+
+    public override Product ToEntity(ProductDto dto) => new()
+    {
+        Id = dto.Id,
+        Name = dto.Name,
+        Sku = dto.Sku,
+        Price = dto.Price,
+        StockQuantity = dto.StockQuantity
+    };
+}
+```
+
+---
+
+### 3. Infrastructure Layer (`MySolution.Infrastructure`)
+
+Extend `SharedKernelDbContext<AppUser, AppRole>`. The base context automatically configures string length defaults (100 characters max), primary keys, foreign keys pointing to identity users with `DeleteBehavior.Restrict`, and immutable `CreatedAt` and `CreatedBy` fields via `PropertySaveBehavior.Ignore`.
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+using MySolution.Domain.Entities;
+using SharedKernel.Infra.Context;
+using SharedKernel.Infra.Identity;
+
+namespace MySolution.Infrastructure.Data;
+
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : SharedKernelDbContext<SharedKernelAppUser, SharedKernelAppRole>(options)
+{
+    public DbSet<Product> Products => Set<Product>();
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder); // Applies SharedKernel global conventions and configurations
+
+        builder.Entity<Product>(b =>
+        {
+            b.Property(p => p.Price).HasPrecision(18, 2);
+            b.Property(p => p.Sku).HasMaxLength(50);
+        });
+    }
+}
+```
+
+---
+
+### 4. API / Presentation Layer (`MySolution.Api`)
+
+In your ASP.NET Core `Program.cs`, plug in `AddSharedKernel()`, register your `DbContext`, wire repositories, and activate the SharedKernel middlewares.
+
+#### Registering Services (`Program.cs`)
+
+```csharp
+using Microsoft.EntityFrameworkCore;
+using MySolution.Application.Services;
+using MySolution.Domain.Entities;
+using MySolution.Infrastructure.Data;
+using SharedKernel.Api.Extentions;
+using SharedKernel.Api.Middlewares;
+using SharedKernel.App.Abstractions.Repos;
+using SharedKernel.Infra.Identity;
+using SharedKernel.Infra.Repos;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// 1. Plug in SharedKernel foundational services
+builder.Services.AddSharedKernel();
+
+// 2. Configure Database Context
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// 3. Register Identity
+builder.Services.AddIdentityCore<SharedKernelAppUser>()
+    .AddRoles<SharedKernelAppRole>()
+    .AddEntityFrameworkStores<AppDbContext>();
+
+// 4. Register SharedKernel Repositories for your entities
+builder.Services.AddScoped<ISharedKernelTableCmdRepo<Product>, SharedKernelTableCmdRepo<Product, AppDbContext>>();
+builder.Services.AddScoped<ISharedKernelTableQryRepo<Product>, SharedKernelTableQryRepo<Product, AppDbContext>>();
+builder.Services.AddScoped<ISharedKernelUnitOfWork, SharedKernelUnitOfWork<AppDbContext>>();
+
+// 5. Register Feature Services
+builder.Services.AddScoped<IProductService, ProductService>();
+
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+// 6. Plug in SharedKernel Middlewares
+app.UseMiddleware<ErrorHandlingMiddleware>();        // Standardizes unhandled exceptions into RFC 7807 ProblemDetails
+app.UseMiddleware<IdempotencyMiddleware>();          // Replays cached response on duplicate Idempotency-Key
+app.UseMiddleware<EventsSubscriptionMiddleware>();    // Auto-wires audit logger to CRUD events
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();
+```
+
+#### Consuming Controller (`ProductsController.cs`)
+
+Wrap responses with `ApiResponse<T>` for consistent API output:
+
+```csharp
+using Microsoft.AspNetCore.Mvc;
+using MySolution.Application.Dtos;
+using MySolution.Application.Services;
+using SharedKernel.Api.Models;
+
+namespace MySolution.Api.Controllers;
+
+[ApiController]
+[Route("api/v1/products")]
+public class ProductsController(IProductService productService) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<ApiResponse<List<ProductDto>>>> GetAll(CancellationToken ct)
+    {
+        var products = await productService.GetAllAsync(ct);
+        return Ok(ApiResponse<List<ProductDto>>.SuccessResponse(products));
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<ApiResponse<ProductDto>>> GetById(Guid id, CancellationToken ct)
+    {
+        var product = await productService.GetByIdAsync(id, ct);
+        if (product is null)
+            return NotFound(ApiResponse<ProductDto>.FailResponse("Product not found"));
+
+        return Ok(ApiResponse<ProductDto>.SuccessResponse(product));
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<ApiResponse<string>>> Create([FromBody] ProductDto dto, CancellationToken ct)
+    {
+        var result = await productService.AddAsync(dto, ct);
+        if (result.IsSaved)
+            return Ok(ApiResponse<string>.SuccessResponse("Product created successfully", result.EntityId.ToString()));
+
+        return BadRequest(ApiResponse<string>.FailResponse("Failed to create product"));
+    }
+}
+```
+
+---
+
+## Configuration (`appsettings.json`)
+
+Configure JWT settings and Email settings to power authentication, refresh token rotation, and emailing:
 
 ```json
 {
   "Jwt": {
-    "Issuer": "your-issuer",
-    "Audience": "your-audience",
-    "Key": "your-secret-key-at-least-32-chars",
-    "ExpireMinutes": 5
+    "Issuer": "MyCleanApp",
+    "Audience": "MyCleanAppUsers",
+    "Key": "your-ultra-secure-key-with-at-least-32-characters-length",
+    "ExpireMinutes": 15
   },
   "Email": {
-    "SenderEmail": "you@gmail.com",
-    "Password": "app-password",
-    "SenderName": "Your App"
+    "SenderEmail": "notifications@mycleanapp.com",
+    "Password": "secure-app-password",
+    "SenderName": "My Clean Application"
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=MyCleanDb;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
 
-### DbContext
+---
 
-Create your own `DbContext` deriving from (or using) `SharedKernelDbContext<TUser, TRole>`:
+## Key Features & Conventions
 
-```csharp
-public class AppDbContext : SharedKernelDbContext<AppUser, AppRole>
-{
-    public AppDbContext(DbContextOptions options) : base(options) { }
-}
-```
+- **Clean Architecture Purity**: `SharedKernel.Domains` is free of external framework dependencies.
+- **Audit Trails**: Base tables enforce `CreatedAt`, `CreatedBy`, `UpdatedAt`, and `UpdatedBy`. `CreatedAt` and `CreatedBy` cannot be overwritten after creation.
+- **Soft & Hard Delete**: Managed via `CurrentStateType` (`Deleted = 0`, `Active = 1`, `InActive = 2`).
+- **Complete Auth Subsystem**: `SharedKernelAuthController` includes admin creation, user registration, login, logout, email confirmation, password reset, 2FA flag, and secure refresh token rotation stored in HTTP-only cookies.
+- **Standardized API Envelope**: All endpoints return `ApiResponse<T>` with standard success/fail flags and message lists.
+- **Resilient Pipeline**:
+  - `ErrorHandlingMiddleware`: Translates domain and system exceptions into RFC 7807 ProblemDetails.
+  - `IdempotencyMiddleware`: Transparently handles retries using the `Idempotency-Key` HTTP header.
+  - `EventsSubscriptionMiddleware`: Connects `IAuditLogSubscriber` with `ICrudPublisher` during request execution.
 
-Register with EF Core as usual (`AddDbContext<AppDbContext>(...)`).
+---
 
-### Implementing a feature service
+## Prerequisites & Building
 
-Inherit from `SharedKernelBaseService<Tb, Dto, TDbContext>` and implement `ToDto`/`ToEntity`:
-
-```csharp
-public class ProductService(AppDbContext ctx, IUserQry userQry)
-    : SharedKernelBaseService<Product, ProductDto, AppDbContext>(
-        ctx, /* repos */, userQry)
-{
-    public override ProductDto ToDto(Product entity) => new() { ... };
-    public override Product ToEntity(ProductDto dto) => new() { ... };
-}
-```
-
-### Auth controller
-
-`AuthController<TDbContext>` is generic; register it with your `DbContext` type and wire `IUserCmd`/`IUserQry` implementations (e.g. `BaseUserCmdService`/`BaseUserQryService` with your `AppUser`).
-
-## Key conventions
-
-- Entities derive from `SharedKernelBaseTable` and use `CurrentStateType` for soft-delete (`Deleted = 0`).
-- All repositories and services are async and accept `CancellationToken`.
-- `AddSharedKernel()` registers repositories as **Scoped**.
-- String properties default to max length 100 via EF conventions.
-- Audit columns (`CreatedAt`, `CreatedBy`, etc.) are protected from modification on update.
-
-## Testing
-
-- `Test/Domains` — domain type tests.
-- `Test/Da` — repository tests against EF Core InMemory.
-- `Test/Bl` — service tests with Moq.
-- `Test/Api` — controller/filter/service tests with Moq.
-
-Run a specific project:
+- **SDK:** .NET 10.0+
+- **IDE:** Visual Studio 2022 / 2026, VS Code, or JetBrains Rider
+- **Dependencies:** Sibling toolkits (`..\ToolKits\CS_Utils\Src\Utils.csproj`)
 
 ```bash
-dotnet test Test/Da/SharedKernel.Da.Test.csproj
+# Clone the repository
+git clone https://github.com/JooScript/SharedKernel.git
+cd SharedKernel
+
+# Build the solution
+dotnet build SharedKernel.sln
+
+# Run test projects
+dotnet test Test/Domains/SharedKernel.Domains.Test.csproj
+dotnet test Test/App/SharedKernel.App.Test.csproj
+dotnet test Test/Infra/SharedKernel.Infra.Test.csproj
+dotnet test Test/Api/SharedKernel.Api.Tests.csproj
 ```
-
-## Notes
-
-- `EmailingService` is hardcoded to Gmail SMTP (`smtp.gmail.com:587`). Adjust for other providers.
-- `TokenService` issues short-lived access tokens (5 minutes) plus 7-day refresh tokens stored server-side with rotation.
-- No license file is included in this repository; add one if you plan to distribute.
-
-## Contributing
-
-1. Fork & clone.
-2. Create a feature branch.
-3. Add/adjust tests.
-4. Open a pull request.
