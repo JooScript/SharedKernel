@@ -1,6 +1,5 @@
 ﻿using SharedKernel.Domains.Types;
 using System.Linq.Expressions;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Abstractions.Repos;
 

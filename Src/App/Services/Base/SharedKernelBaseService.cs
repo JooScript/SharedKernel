@@ -6,7 +6,6 @@ using SharedKernel.App.Models;
 using SharedKernel.Domains.Types;
 using System.Linq.Expressions;
 using static SharedKernel.App.Enums.ServicesEnums;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Services.Base;
 

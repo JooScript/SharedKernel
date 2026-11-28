@@ -1,5 +1,4 @@
 using System.Collections;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Services.Base;
 

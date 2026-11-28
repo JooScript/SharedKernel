@@ -4,7 +4,6 @@ using SharedKernel.App.Abstractions.Repos;
 using SharedKernel.Domains.Types;
 using SharedKernel.Infra.Exceptions;
 using System.Linq.Expressions;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Infra.Repos;
 

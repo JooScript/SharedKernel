@@ -15,7 +15,6 @@ public interface ICrudPublisher
     //ChannelWriter<DomainEventArgs> ChannelWriter { get; }
 
     event EventHandler<EntityCreatedEventArgs>? Created;
-    event EventHandler<EntityStatusChangedEventArgs>? StatusChanged;
     event EventHandler<EntityUpdatedEventArgs>? Updated;
 
     void Publish<TArgs>(TArgs args) where TArgs : CrudEventArgs;

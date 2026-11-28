@@ -13,14 +13,12 @@ public class AuditLogSubscriber(IAuditLog auditLog)
     {
         publisher.Created += Handle;
         publisher.Updated += Handle;
-        publisher.StatusChanged += Handle;
     }
 
     public void UnSubscribe<TPublisher>(TPublisher publisher) where TPublisher : ICrudPublisher
     {
         publisher.Created -= Handle;
         publisher.Updated -= Handle;
-        publisher.StatusChanged -= Handle;
     }
 
     private void Handle<TArgs>(object? sender, TArgs args) where TArgs : CrudEventArgs
@@ -31,7 +29,6 @@ public class AuditLogSubscriber(IAuditLog auditLog)
         {
             EntityCreatedEventArgs e => $"New item created at ID {e.Entity.Id} in entity {entityName}",
             EntityUpdatedEventArgs e => $"Entity {entityName} with ID {e.Entity.Id} changed from {e.OriginalEntity.ToString()} to {e.Entity.ToString()}",
-            EntityStatusChangedEventArgs e => $"Entity {entityName} with ID {e.Entity.Id} state changed from {e.PreviousState} to {e.NewState}",
             _ => throw new InvalidOperationException($"Unsupported event type: {args.GetType().Name}")
         };
 

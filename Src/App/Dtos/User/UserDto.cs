@@ -1,6 +1,5 @@
 ﻿using SharedKernel.App.Resources;
 using System.ComponentModel.DataAnnotations;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Dtos.User;
 
@@ -38,8 +37,6 @@ public class UserDto
     [Required(ErrorMessageResourceType = typeof(ResMessages), ErrorMessageResourceName = "PhoneRequired")]
     [Phone(ErrorMessageResourceType = typeof(ResMessages), ErrorMessageResourceName = "InvalidPhone")]
     public string? Phone { get; set; }
-
-    public CurrentStateType CurrentState { get; set; }
 
     public List<string>? Roles { get; set; }
 

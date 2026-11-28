@@ -7,7 +7,6 @@ using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.App.Constants;
 using SharedKernel.App.Dtos.User;
 using System.Security.Claims;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Api.Controllers.Auth;
 

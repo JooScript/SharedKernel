@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.AspNetCore.Identity;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Infra.Identity;
 
@@ -14,7 +13,5 @@ public class SharedKernelAppUser : IdentityUser<Guid>
     public string FirstName { get; set; } = null!;
 
     public string LastName { get; set; } = null!;
-
-    public CurrentStateType CurrentState { get; set; }
 
 }

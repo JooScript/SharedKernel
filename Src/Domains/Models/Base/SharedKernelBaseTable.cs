@@ -1,6 +1,4 @@
-﻿using static SharedKernel.Domains.Types.CurrentState;
-
-public abstract class SharedKernelBaseTable
+﻿public abstract class SharedKernelBaseTable
 {
     public Guid Id { get; set; } = default!;
 

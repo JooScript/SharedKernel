@@ -6,7 +6,6 @@ namespace SharedKernel.App.Events.Publishers;
 public class CrudPublisher : ICrudPublisher
 {
     public event EventHandler<EntityCreatedEventArgs>? Created;
-    public event EventHandler<EntityStatusChangedEventArgs>? StatusChanged;
     public event EventHandler<EntityUpdatedEventArgs>? Updated;
 
     public void Publish<TArgs>(TArgs args) where TArgs : CrudEventArgs
@@ -25,15 +24,9 @@ public class CrudPublisher : ICrudPublisher
                     break;
                 }
 
-            case EntityStatusChangedEventArgs deleted:
-                {
-                    OnStatusChanged(deleted);
-                    break;
-                }
         }
     }
 
     protected virtual void OnCreated(EntityCreatedEventArgs e) => Created?.Invoke(this, e);
     protected virtual void OnUpdated(EntityUpdatedEventArgs e) => Updated?.Invoke(this, e);
-    protected virtual void OnStatusChanged(EntityStatusChangedEventArgs e) => StatusChanged?.Invoke(this, e);
 }
