@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using SharedKernel.Api.Models;
 using SharedKernel.App.Abstractions.Services.Auth;
@@ -23,8 +22,6 @@ namespace SharedKernel.Api.Controllers.Auth;
 /// Access tokens are short-lived, while refresh tokens are long-lived
 /// and are persisted server-side to allow rotation and invalidation.
 /// </remarks>
-[Route("api/v1/auth")]
-[ApiController]
 [Authorize(Roles = SystemRoles.Admin)]
 public class SharedKernelAuthController(
     IToken tokenService,
