@@ -1,6 +1,5 @@
 using SharedKernel.App.Services.Base;
 using SharedKernel.App.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Test.Services;
 
@@ -16,7 +15,6 @@ public class BlHelperTests
             Name = "Entity",
             CreatedAt = DateTimeOffset.UtcNow.AddDays(-1),
             CreatedBy = Guid.NewGuid(),
-            CurrentState = CurrentStateType.Deleted
         };
 
         var result = BlHelper.NormalizeDbObjToAdd(entity, userId);
@@ -24,7 +22,6 @@ public class BlHelperTests
         Assert.Same(entity, result);
         Assert.Equal(Guid.Empty, result.Id);
         Assert.Equal(userId, result.CreatedBy);
-        Assert.Equal(CurrentStateType.Active, result.CurrentState);
         Assert.True(result.CreatedAt > DateTimeOffset.UtcNow.AddMinutes(-1));
     }
 
@@ -43,7 +40,6 @@ public class BlHelperTests
         Assert.Equal(2, result.Count);
         Assert.All(result, e => Assert.Equal(Guid.Empty, e.Id));
         Assert.All(result, e => Assert.Equal(userId, e.CreatedBy));
-        Assert.All(result, e => Assert.Equal(CurrentStateType.Active, e.CurrentState));
     }
 
     [Fact]

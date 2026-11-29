@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using SharedKernel.Infra.Repos;
 using SharedKernel.Infra.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;
 
@@ -23,10 +22,9 @@ public partial class TableQryRepoTests : IAsyncDisposable
     private async Task<TestEntity> SeedAsync(
         Guid? id = null,
         string name = "Entity",
-        int value = 1,
-        CurrentStateType state = CurrentStateType.Active)
+        int value = 1)
     {
-        var entity = TestData.CreateEntity(id, name, value, state);
+        var entity = TestData.CreateEntity(id, name, value);
         await TestData.SeedAsync(_context, entity);
         return entity;
     }

@@ -1,5 +1,4 @@
 using SharedKernel.Infra.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;
 
@@ -97,112 +96,6 @@ public partial class TableCmdRepoTests
         var result = await _sut.UpdateAsync(Array.Empty<TestEntity>(), CancellationToken.None);
 
         Assert.True(result);
-    }
-
-    [Fact]
-    public async Task ChangeStatusAsync_Single_UpdatesStateAndAuditFields()
-    {
-        var entity = await SeedAsync();
-        var userId = Guid.NewGuid();
-
-        var result = await _sut.ChangeStatusAsync(
-            entity.Id,
-            userId,
-            CurrentStateType.InActive,
-            CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-
-        var reloaded = await _qryRepo.GetByIdAsync(entity.Id, e => e, CancellationToken.None);
-        Assert.Equal(CurrentStateType.InActive, reloaded!.CurrentState);
-        Assert.Equal(userId, reloaded.UpdatedBy);
-        Assert.NotNull(reloaded.UpdatedAt);
-    }
-
-    [Fact]
-    public async Task ChangeStatusAsync_Many_UpdatesAll()
-    {
-        var first = await SeedAsync();
-        var second = await SeedAsync();
-        var userId = Guid.NewGuid();
-
-        var result = await _sut.ChangeStatusAsync(
-            new[] { first.Id, second.Id },
-            userId,
-            CurrentStateType.InActive,
-            CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-
-        Assert.Equal(CurrentStateType.InActive, (await _qryRepo.GetByIdAsync(first.Id, e => e, CancellationToken.None))!.CurrentState);
-        Assert.Equal(CurrentStateType.InActive, (await _qryRepo.GetByIdAsync(second.Id, e => e, CancellationToken.None))!.CurrentState);
-    }
-
-    [Fact]
-    public async Task ChangeStatusAsync_Many_WhenEmpty_ReturnsTrue()
-    {
-        var result = await _sut.ChangeStatusAsync(
-            Array.Empty<Guid>(),
-            Guid.NewGuid(),
-            CurrentStateType.InActive,
-            CancellationToken.None);
-
-        Assert.True(result);
-    }
-
-    [Fact]
-    public async Task ActivateAsync_SetsActiveState()
-    {
-        var entity = await SeedAsync(state: CurrentStateType.InActive);
-
-        var result = await _sut.ActivateAsync(entity.Id, Guid.NewGuid(), CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-        Assert.Equal(CurrentStateType.Active, (await _qryRepo.GetByIdAsync(entity.Id, e => e, CancellationToken.None))!.CurrentState);
-    }
-
-    [Fact]
-    public async Task DeactivateAsync_SetsInActiveState()
-    {
-        var entity = await SeedAsync();
-
-        var result = await _sut.DeactivateAsync(entity.Id, Guid.NewGuid(), CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-        Assert.Equal(CurrentStateType.InActive, (await _qryRepo.GetByIdAsync(entity.Id, e => e, CancellationToken.None))!.CurrentState);
-    }
-
-    [Fact]
-    public async Task SoftDeleteAsync_Single_SetsDeletedState()
-    {
-        var entity = await SeedAsync();
-
-        var result = await _sut.SoftDeleteAsync(entity.Id, Guid.NewGuid(), CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-        Assert.Equal(CurrentStateType.Deleted, (await _qryRepo.GetByIdAsync(entity.Id, e => e, CancellationToken.None))!.CurrentState);
-    }
-
-    [Fact]
-    public async Task SoftDeleteAsync_Many_SetsDeletedState()
-    {
-        var first = await SeedAsync();
-        var second = await SeedAsync();
-
-        var result = await _sut.SoftDeleteAsync(
-            new[] { first.Id, second.Id },
-            Guid.NewGuid(),
-            CancellationToken.None);
-
-        Assert.True(result);
-        _context.ChangeTracker.Clear();
-        Assert.Equal(CurrentStateType.Deleted, (await _qryRepo.GetByIdAsync(first.Id, e => e, CancellationToken.None))!.CurrentState);
-        Assert.Equal(CurrentStateType.Deleted, (await _qryRepo.GetByIdAsync(second.Id, e => e, CancellationToken.None))!.CurrentState);
     }
 
     [Fact]

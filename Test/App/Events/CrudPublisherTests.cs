@@ -2,7 +2,6 @@ using SharedKernel.App.Enums.Events;
 using SharedKernel.App.Events.Args;
 using SharedKernel.App.Events.Publishers;
 using SharedKernel.App.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Test.Events;
 
@@ -43,40 +42,4 @@ public class CrudPublisherTests
         Assert.Equal(EntityEnums.enCrudOp.Update, received.Operation);
     }
 
-    [Fact]
-    public void Publish_StatusChanged_RaisesStatusChangedEvent()
-    {
-        var publisher = new CrudPublisher();
-        var entity = new TestEntity { Id = Guid.NewGuid() };
-        EntityStatusChangedEventArgs? received = null;
-        publisher.StatusChanged += (_, args) => received = args;
-
-        publisher.Publish(new EntityStatusChangedEventArgs(
-            entity,
-            UserId,
-            CurrentStateType.Active,
-            CurrentStateType.InActive));
-
-        Assert.NotNull(received);
-        Assert.Same(entity, received!.Entity);
-        Assert.Equal(CurrentStateType.Active, received.PreviousState);
-        Assert.Equal(CurrentStateType.InActive, received.NewState);
-        Assert.Equal(EntityEnums.enCrudOp.ChangeState, received.Operation);
-    }
-
-    [Fact]
-    public void Publish_WithoutSubscribers_DoesNotThrow()
-    {
-        var publisher = new CrudPublisher();
-
-        publisher.Publish(new EntityCreatedEventArgs(new TestEntity(), UserId));
-        publisher.Publish(new EntityUpdatedEventArgs(new TestEntity(), UserId, new TestEntity()));
-        publisher.Publish(new EntityStatusChangedEventArgs(
-            new TestEntity(),
-            UserId,
-            CurrentStateType.Active,
-            CurrentStateType.Deleted));
-
-        Assert.True(true);
-    }
 }

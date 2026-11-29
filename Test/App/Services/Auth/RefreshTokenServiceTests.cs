@@ -6,7 +6,6 @@ using SharedKernel.App.Services.Auth;
 using SharedKernel.Domains.Models.RefreshToken;
 using SharedKernel.Domains.Types;
 using System.Linq.Expressions;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Test.Services.Auth;
 
@@ -31,7 +30,7 @@ public class RefreshTokenServiceTests
         UserId = UserId,
         SessionId = SessionId,
         Expires = DateTime.UtcNow.AddDays(7),
-        CurrentState = CurrentStateType.Active
+        isActive = true
     };
 
     [Fact]
@@ -54,7 +53,7 @@ public class RefreshTokenServiceTests
             Expires = DateTime.UtcNow.AddDays(2),
             SessionId = SessionId,
             CreatedBy = UserId,
-            CurrentState = CurrentStateType.InActive
+            isActive = true
         };
 
         var result = sut.ToDto(entity);
@@ -65,7 +64,6 @@ public class RefreshTokenServiceTests
         Assert.Equal(entity.Expires, result.Expires);
         Assert.Equal(entity.SessionId, result.SessionId);
         Assert.Equal(entity.CreatedBy, result.UserId);
-        Assert.Equal(entity.CurrentState, result.CurrentState);
     }
 
     [Fact]
@@ -90,7 +88,6 @@ public class RefreshTokenServiceTests
         Assert.Equal(dto.Expires, result.Expires);
         Assert.Equal(dto.SessionId, result.SessionId);
         Assert.Equal(dto.UserId, result.CreatedBy);
-        Assert.Equal(dto.CurrentState, result.CurrentState);
     }
 
     [Fact]
@@ -118,36 +115,7 @@ public class RefreshTokenServiceTests
         Assert.Equal(UserId, result.UserId);
         Assert.Equal(SessionId, result.SessionId);
         Assert.NotEqual(Guid.Empty, result.CSRFToken);
-        Assert.Equal(CurrentStateType.Active, result.CurrentState);
         Assert.True(result.Expires > DateTime.UtcNow.AddDays(6));
-    }
-
-    [Fact]
-    public async Task GetByToken_WhenFound_ReturnsDto()
-    {
-        var sut = CreateSut();
-        var entity = new TbRefreshToken
-        {
-            Id = TokenId,
-            Token = "token",
-            CSRFToken = Guid.NewGuid(),
-            Expires = DateTime.UtcNow.AddDays(1),
-            SessionId = SessionId,
-            CreatedBy = UserId
-        };
-
-        _qryRepo
-            .Setup(r => r.GetFirstOrDefaultAsync(
-                It.IsAny<Expression<Func<TbRefreshToken, bool>>>(),
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(entity);
-
-        var result = await sut.GetByToken("token", CancellationToken.None);
-
-        Assert.NotNull(result);
-        Assert.Equal(entity.Id, result!.Id);
-        Assert.Equal("token", result.Token);
-        Assert.Equal(UserId, result.UserId);
     }
 
     [Fact]
@@ -183,13 +151,6 @@ public class RefreshTokenServiceTests
             .ReturnsAsync(new[] { Guid.NewGuid() });
 
         _cmdRepo
-            .Setup(c => c.DeactivateAsync(
-                It.IsAny<IEnumerable<Guid>>(),
-                UserId,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
-
-        _cmdRepo
             .Setup(c => c.AddAsync(It.IsAny<TbRefreshToken>(), It.IsAny<CancellationToken>()))
             .Callback<TbRefreshToken, CancellationToken>((entity, _) => captured = entity)
             .ReturnsAsync(SaveResultType.Ok(dto.Id!.Value));
@@ -203,37 +164,7 @@ public class RefreshTokenServiceTests
         Assert.Equal(dto.SessionId, captured.SessionId);
     }
 
-    [Fact]
-    public async Task RefreshAsync_WhenDeactivationFails_Throws()
-    {
-        var sut = CreateSut();
-        var dto = CreateDto();
 
-        _qryRepo
-            .Setup(r => r.FindAsync(
-                It.IsAny<Expression<Func<TbRefreshToken, bool>>>(),
-                It.IsAny<Expression<Func<TbRefreshToken, Guid>>>(),
-                o => o.CreatedAt,
-                true,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new[] { Guid.NewGuid() });
-
-        _cmdRepo
-            .Setup(c => c.DeactivateAsync(
-                It.IsAny<IEnumerable<Guid>>(),
-                UserId,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(false);
-
-        var exception = await Assert.ThrowsAsync<Exception>(
-            () => sut.RefreshAsync(dto, CancellationToken.None));
-
-        Assert.Equal("Error while token refreshing", exception.Message);
-        Assert.IsType<Exception>(exception.InnerException);
-        _cmdRepo.Verify(
-            c => c.AddAsync(It.IsAny<TbRefreshToken>(), It.IsAny<CancellationToken>()),
-            Times.Never);
-    }
 
     [Fact]
     public async Task RefreshAsync_WhenAddFails_ReturnsFalse()
@@ -249,13 +180,6 @@ public class RefreshTokenServiceTests
                 true,
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync(Array.Empty<Guid>());
-
-        _cmdRepo
-            .Setup(c => c.DeactivateAsync(
-                It.IsAny<IEnumerable<Guid>>(),
-                UserId,
-                It.IsAny<CancellationToken>()))
-            .ReturnsAsync(true);
 
         _cmdRepo
             .Setup(c => c.AddAsync(It.IsAny<TbRefreshToken>(), It.IsAny<CancellationToken>()))

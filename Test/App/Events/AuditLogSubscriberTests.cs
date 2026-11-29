@@ -6,7 +6,6 @@ using SharedKernel.App.Events.Publishers;
 using SharedKernel.App.Events.Subscribers;
 using SharedKernel.App.Test.Infrastructure;
 using SharedKernel.Domains.Types;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Test.Events;
 
@@ -41,7 +40,6 @@ public class AuditLogSubscriberTests
                     d.Action == "Create" &&
                     d.Entity == nameof(TestEntity) &&
                     d.EntityId == entity.Id &&
-                    d.CurrentState == CurrentStateType.Active &&
                     d.Details != null &&
                     d.Details.Contains(entity.Id.ToString())),
                 It.IsAny<CancellationToken>()),
@@ -65,32 +63,6 @@ public class AuditLogSubscriberTests
                     d.Action == "Update" &&
                     d.EntityId == entity.Id &&
                     d.Details != null),
-                It.IsAny<CancellationToken>()),
-            Times.Once);
-    }
-
-    [Fact]
-    public void Subscribe_ThenStatusChangedEvent_AddsAuditLog()
-    {
-        var sut = CreateSut();
-        var publisher = new CrudPublisher();
-        var entity = new TestEntity { Id = Guid.NewGuid() };
-        sut.Subscribe(publisher);
-
-        publisher.Publish(new EntityStatusChangedEventArgs(
-            entity,
-            UserId,
-            CurrentStateType.Active,
-            CurrentStateType.InActive));
-
-        _auditLog.Verify(
-            a => a.AddAsync(
-                It.Is<AuditLogDto>(d =>
-                    d.Action == "ChangeState" &&
-                    d.EntityId == entity.Id &&
-                    d.Details != null &&
-                    d.Details.Contains(CurrentStateType.Active.ToString()) &&
-                    d.Details.Contains(CurrentStateType.InActive.ToString())),
                 It.IsAny<CancellationToken>()),
             Times.Once);
     }

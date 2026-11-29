@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using SharedKernel.App.Abstractions.Repos;
 using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.App.Models;

@@ -1,5 +1,4 @@
 using SharedKernel.Infra.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;
 
@@ -50,32 +49,6 @@ public partial class TableCmdRepoTests
         var missing = TestData.CreateEntity();
 
         var result = await _sut.UpdateAsync(new[] { existing, missing }, CancellationToken.None);
-
-        Assert.False(result);
-    }
-
-    [Fact]
-    public async Task ChangeStatusAsync_Single_WhenMissing_ReturnsFalse()
-    {
-        var result = await _sut.ChangeStatusAsync(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            CurrentStateType.InActive,
-            CancellationToken.None);
-
-        Assert.False(result);
-    }
-
-    [Fact]
-    public async Task ChangeStatusAsync_Many_WhenSomeMissing_ReturnsFalse()
-    {
-        var existing = await SeedAsync();
-
-        var result = await _sut.ChangeStatusAsync(
-            new[] { existing.Id, Guid.NewGuid() },
-            Guid.NewGuid(),
-            CurrentStateType.InActive,
-            CancellationToken.None);
 
         Assert.False(result);
     }

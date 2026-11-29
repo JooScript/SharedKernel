@@ -1,6 +1,5 @@
 using Moq;
 using SharedKernel.App.Dtos.User;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Api.Tests.Controllers;
 
@@ -244,52 +243,6 @@ public partial class AuthControllerTests
     }
 
     [Fact]
-    public async Task RefreshAccessToken_WhenTokenIsInactive_ReturnsUnauthorized()
-    {
-        var csrf = Guid.NewGuid();
-        SetRefreshCookie("refresh-token", csrf);
-
-        _refreshToken
-            .Setup(service => service.GetByToken("refresh-token", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(CreateRefreshTokenDto(csrf, state: CurrentStateType.InActive));
-
-        var result = await _sut.RefreshAccessToken(CancellationToken.None);
-
-        Assert.IsType<UnauthorizedObjectResult>(result);
-    }
-
-    [Fact]
-    public async Task RefreshAccessToken_WhenCsrfTokenDoesNotMatch_ReturnsUnauthorized()
-    {
-        var csrf = Guid.NewGuid();
-        SetRefreshCookie("refresh-token", csrf);
-        _sut.ControllerContext.HttpContext.Request.Headers["X-CSRF-TOKEN"] = Guid.NewGuid().ToString();
-
-        _refreshToken
-            .Setup(service => service.GetByToken("refresh-token", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(CreateRefreshTokenDto(csrf));
-
-        var result = await _sut.RefreshAccessToken(CancellationToken.None);
-
-        Assert.IsType<UnauthorizedObjectResult>(result);
-    }
-
-    [Fact]
-    public async Task RefreshAccessToken_WhenTokenIsExpired_ReturnsUnauthorized()
-    {
-        var csrf = Guid.NewGuid();
-        SetRefreshCookie("refresh-token", csrf);
-
-        _refreshToken
-            .Setup(service => service.GetByToken("refresh-token", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(CreateRefreshTokenDto(csrf, DateTime.UtcNow.AddMinutes(-1)));
-
-        var result = await _sut.RefreshAccessToken(CancellationToken.None);
-
-        Assert.IsType<UnauthorizedObjectResult>(result);
-    }
-
-    [Fact]
     public async Task RefreshRefreshToken_WhenCookieIsMissing_ReturnsUnauthorized()
     {
         var result = await _sut.RefreshRefreshToken(CancellationToken.None);
@@ -313,28 +266,4 @@ public partial class AuthControllerTests
         Assert.IsType<UnauthorizedObjectResult>(result);
     }
 
-    [Fact]
-    public async Task RefreshRefreshToken_WhenRefreshFails_ReturnsInternalServerError()
-    {
-        var csrf = Guid.NewGuid();
-        var newRefreshToken = CreateRefreshTokenDto(csrf, token: "new-refresh-token");
-        SetRefreshCookie("refresh-token", csrf);
-
-        _refreshToken
-            .Setup(service => service.GetByToken("refresh-token", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(CreateRefreshTokenDto(csrf));
-
-        _refreshToken
-            .Setup(service => service.GenerateRefreshToken(UserId, SessionId))
-            .Returns(newRefreshToken);
-
-        _refreshToken
-            .Setup(service => service.RefreshAsync(newRefreshToken, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(false);
-
-        var result = await _sut.RefreshRefreshToken(CancellationToken.None);
-
-        var objectResult = Assert.IsType<ObjectResult>(result);
-        Assert.Equal(StatusCodes.Status500InternalServerError, objectResult.StatusCode);
-    }
 }

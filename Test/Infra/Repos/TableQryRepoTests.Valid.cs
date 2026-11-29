@@ -1,5 +1,4 @@
 using SharedKernel.Infra.Test.Infrastructure;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Da.Test.Repos;
 
@@ -140,15 +139,11 @@ public partial class TableQryRepoTests
     public async Task GetAllAsync_ReturnsAllEntities()
     {
         var active = await SeedAsync();
-        var inactive = await SeedAsync(state: CurrentStateType.InActive);
-        var deleted = await SeedAsync(state: CurrentStateType.Deleted);
 
         var result = (await _sut.GetAllAsync(CancellationToken.None)).ToList();
 
         Assert.Equal(3, result.Count);
         Assert.Contains(result, x => x.Id == active.Id);
-        Assert.Contains(result, x => x.Id == inactive.Id);
-        Assert.Contains(result, x => x.Id == deleted.Id);
     }
 
     [Fact]

@@ -1,5 +1,3 @@
-using static SharedKernel.Domains.Types.CurrentState;
-
 namespace SharedKernel.Infra.Test.Infrastructure;
 
 public static class TestData
@@ -7,14 +5,12 @@ public static class TestData
     public static TestEntity CreateEntity(
         Guid? id = null,
         string name = "Entity",
-        int value = 1,
-        CurrentStateType state = CurrentStateType.Active)
+        int value = 1)
         => new()
         {
             Id = id ?? Guid.NewGuid(),
             Name = name,
             Value = value,
-            CurrentState = state,
             CreatedAt = DateTimeOffset.UtcNow,
             CreatedBy = Guid.NewGuid()
         };

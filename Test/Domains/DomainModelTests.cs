@@ -1,7 +1,6 @@
 using SharedKernel.Domains.Models.Logging;
 using SharedKernel.Domains.Models.RefreshToken;
 using SharedKernel.Domains.Types;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Domains.Test;
 
@@ -18,14 +17,6 @@ public class DomainModelTests
     }
 
     [Fact]
-    public void CurrentStateType_HasExpectedNumericValues()
-    {
-        Assert.Equal(0, (short)CurrentStateType.Deleted);
-        Assert.Equal(1, (short)CurrentStateType.Active);
-        Assert.Equal(2, (short)CurrentStateType.InActive);
-    }
-
-    [Fact]
     public void StrEnum_ExposesValue()
     {
         var value = new TestStrEnum("Invoice");
@@ -39,7 +30,6 @@ public class DomainModelTests
         var table = new TestTable();
 
         Assert.Equal(Guid.Empty, table.Id);
-        Assert.Equal(CurrentStateType.Active, table.CurrentState);
         Assert.Equal(default, table.CreatedAt);
         Assert.Equal(Guid.Empty, table.CreatedBy);
         Assert.Null(table.UpdatedAt);
@@ -57,7 +47,6 @@ public class DomainModelTests
         var table = new TestTable
         {
             Id = id,
-            CurrentState = CurrentStateType.Deleted,
             CreatedAt = createdAt,
             CreatedBy = userId,
             UpdatedAt = updatedAt,
@@ -66,7 +55,6 @@ public class DomainModelTests
         };
 
         Assert.Equal(id, table.Id);
-        Assert.Equal(CurrentStateType.Deleted, table.CurrentState);
         Assert.Equal(createdAt, table.CreatedAt);
         Assert.Equal(userId, table.CreatedBy);
         Assert.Equal(updatedAt, table.UpdatedAt);
@@ -126,7 +114,8 @@ public class DomainModelTests
             Token = "token",
             CSRFToken = csrf,
             Expires = expires,
-            SessionId = sessionId
+            SessionId = sessionId,
+            isActive = true
         };
 
         Assert.Equal("token", token.Token);

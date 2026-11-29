@@ -24,7 +24,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\Src\App\SharedKernel.App.csproj" />
-		<ProjectReference Include="..\..\Src\Bl\SharedKernel.Bl.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

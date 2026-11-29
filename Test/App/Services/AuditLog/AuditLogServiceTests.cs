@@ -4,7 +4,6 @@ using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.App.Dtos.AuditLog;
 using SharedKernel.App.Services.AuditLog;
 using SharedKernel.Domains.Models.Logging;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.App.Test.Services.AuditLog;
 
@@ -28,7 +27,6 @@ public class AuditLogServiceTests
             Entity = "Invoice",
             EntityId = Guid.NewGuid(),
             Details = "details",
-            CurrentState = CurrentStateType.InActive
         };
 
         var result = sut.ToDto(entity);
@@ -38,7 +36,6 @@ public class AuditLogServiceTests
         Assert.Equal(entity.Entity, result.Entity);
         Assert.Equal(entity.EntityId, result.EntityId);
         Assert.Equal(entity.Details, result.Details);
-        Assert.Equal(entity.CurrentState, result.CurrentState);
     }
 
     [Fact]
@@ -54,7 +51,6 @@ public class AuditLogServiceTests
             Entity = "Invoice",
             EntityId = entityId,
             Details = "details",
-            CurrentState = CurrentStateType.Deleted
         };
 
         var result = sut.ToEntity(dto);
@@ -64,7 +60,6 @@ public class AuditLogServiceTests
         Assert.Equal("Invoice", result.Entity);
         Assert.Equal(entityId, result.EntityId);
         Assert.Equal("details", result.Details);
-        Assert.Equal(CurrentStateType.Deleted, result.CurrentState);
     }
 
     [Fact]
@@ -77,7 +72,6 @@ public class AuditLogServiceTests
             Action = "Delete",
             Entity = "Invoice",
             EntityId = Guid.NewGuid(),
-            CurrentState = CurrentStateType.Active
         };
 
         var result = sut.ToEntity(dto);

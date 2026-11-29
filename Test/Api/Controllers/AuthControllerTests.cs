@@ -5,8 +5,6 @@ using Moq;
 using SharedKernel.Api.Controllers.Auth;
 using SharedKernel.App.Abstractions.Services.Auth;
 using SharedKernel.App.Dtos.User;
-using SharedKernel.Domains.Models.RefreshToken;
-using static SharedKernel.Domains.Types.CurrentState;
 
 namespace SharedKernel.Api.Tests.Controllers;
 
@@ -78,7 +76,6 @@ public partial class AuthControllerTests
         FirstName = "First",
         LastName = "Last",
         Phone = "+966500000000",
-        CurrentState = CurrentStateType.Active,
         Roles = ["User"]
     };
 
@@ -87,21 +84,6 @@ public partial class AuthControllerTests
         new(ClaimTypes.NameIdentifier, UserId.ToString()),
         new(ClaimTypes.Email, "user@example.com")
     ];
-
-    private static RefreshTokenDto CreateRefreshTokenDto(
-        Guid? csrf = null,
-        DateTime? expires = null,
-        string token = "refresh-token",
-        CurrentStateType state = CurrentStateType.Active) => new()
-        {
-            Id = Guid.NewGuid(),
-            CurrentState = state,
-            Token = token,
-            CSRFToken = csrf ?? Guid.NewGuid(),
-            UserId = UserId,
-            SessionId = SessionId,
-            Expires = expires ?? DateTime.UtcNow.AddDays(1)
-        };
 
     private void SetRefreshCookie(string token, Guid? csrf = null)
     {

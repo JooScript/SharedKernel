@@ -23,7 +23,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Src\Da\SharedKernel.Da.csproj" />
 		<ProjectReference Include="..\..\Src\Domains\SharedKernel.Domains.csproj" />
 		<ProjectReference Include="..\..\Src\Infra\SharedKernel.Infra.csproj" />
 	</ItemGroup>
